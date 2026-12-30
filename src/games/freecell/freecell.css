@@ -1,0 +1,18 @@
+/* Free cells are dark, dashed hollows marked "Free"; home piles are lighter, solid and show their suit. */
+.freecell-table .slot[data-pile^='cell'] { border: 2px dashed rgb(253 248 236 / 0.6); background: rgb(9 30 19 / 0.3); color: var(--on-green-soft); }
+.freecell-table .slot[data-pile^='f'] { border: 3px solid rgb(253 248 236 / 0.75); background: rgb(253 248 236 / 0.16); color: rgb(253 248 236 / 0.8); }
+
+.freecell-table .slot[data-pile^='cell'] span { font-size: max(var(--text-s), calc(var(--card-w) * 0.2)); }
+
+/* The names over the two groups. */
+.freecell-table .slot[data-pile^='caption'] {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: calc(var(--card-h) * 0.2);
+  border: 0;
+  background: none;
+  color: var(--on-green);
+  pointer-events: none;
+}
+.freecell-table .slot[data-pile^='caption'] span { font-size: max(var(--text-s), calc(var(--card-w) * 0.17)); line-height: 1.1; white-space: nowrap; }

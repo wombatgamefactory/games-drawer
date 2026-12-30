@@ -1,0 +1,80 @@
+[
+  {
+    "id": "starter-01",
+    "file": "ballina-river-harbour.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.08,
+      "y": 0.12,
+      "w": 0.27,
+      "h": 0.52
+    },
+    "caption": "Sailing past the Big Prawn, Ballina"
+  },
+  {
+    "id": "starter-02",
+    "file": "pelicans-on-the-river.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.14,
+      "y": 0.49,
+      "w": 0.72,
+      "h": 0.33
+    },
+    "caption": "Pelicans on the Richmond River"
+  },
+  {
+    "id": "starter-03",
+    "file": "ballina-lighthouse.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.55,
+      "y": 0.17,
+      "w": 0.21,
+      "h": 0.58
+    },
+    "caption": "The lighthouse at Ballina Head"
+  },
+  {
+    "id": "starter-04",
+    "file": "pelicans-burns-point-ferry.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.1,
+      "y": 0.44,
+      "w": 0.82,
+      "h": 0.27
+    },
+    "caption": "The Burns Point Ferry"
+  },
+  {
+    "id": "starter-05",
+    "file": "lennox-head.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.2,
+      "y": 0.06,
+      "w": 0.55,
+      "h": 0.42
+    },
+    "caption": "A fine day at Lennox Head"
+  },
+  {
+    "id": "starter-06",
+    "file": "pelicans-at-the-jetty.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.33,
+      "y": 0.28,
+      "w": 0.28,
+      "h": 0.5
+    },
+    "caption": "Pelicans at the jetty"
+  }
+]

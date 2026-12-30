@@ -1,0 +1,20 @@
+/* The words beside the stock and the finished suits. */
+.spider-label {
+  width: max(calc(var(--card-w) * 1.3), 4.2em);
+  color: var(--on-green);
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Long columns overlap closely, so the rank sits a little higher to keep the tail of a Q in view. */
+.spider-stage .card-rank {
+  transform: translateY(-3px);
+}
+
+/* A suit just completed, held for a moment before it leaves. */
+.card.spider-complete .card-in {
+  box-shadow: 0 0 0 3px var(--gold), 0 0 16px 3px rgb(242 193 78 / 0.55);
+}

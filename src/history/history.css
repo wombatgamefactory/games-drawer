@@ -1,0 +1,52 @@
+/* "Your games", the summary before a game and "Keep a copy". */
+.history { display: flex; flex-direction: column; gap: 16px; padding-bottom: 24px; }
+.history-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; }
+.history-game { padding: 16px 20px 18px; border-radius: var(--radius-l); background: var(--cream-0); border: 1.5px solid var(--cream-3); box-shadow: var(--shadow-1); }
+.history-game header { display: flex; align-items: center; gap: 14px; }
+.history-art { flex: none; width: 72px; }
+.history-art svg { display: block; width: 100%; height: auto; }
+.history-setting { margin-top: 12px; }
+.history-setting + .history-setting { padding-top: 12px; border-top: 1px solid var(--cream-3); }
+.history-setting h4 { margin: 0; font-size: var(--text-m); color: var(--green-7); }
+.history-tally dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 0; text-align: center; }
+.history-tally dl div { display: flex; flex-direction: column-reverse; min-width: 0; padding: 6px 2px; border-radius: var(--radius-s); background: var(--cream-1); }
+.history-tally dt { font-size: var(--text-s); color: var(--ink-soft); white-space: nowrap; }
+.history-tally dd { margin: 0; font-size: var(--text-l); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.history-tally p { margin-top: 4px; font-size: var(--text-s); color: var(--ink-soft); }
+.history-all { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; }
+.history-all .history-tally { flex: 1 1 280px; max-width: 560px; }
+.history-all .history-tally dl { margin-top: 0; }
+.history-all .history-tally dd { font-size: var(--text-xl); }
+.history-bests { display: grid; gap: 2px; margin: 6px 0 0; }
+.history-bests div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.history-bests dt { min-width: 0; }
+.history-bests dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.history h2 { margin-top: 10px; }
+.history-recent { margin: 0; padding: 0 20px; list-style: none; border-radius: var(--radius-l); background: var(--cream-0); border: 1.5px solid var(--cream-3); }
+.history-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; }
+.history-row + .history-row { border-top: 1px solid var(--cream-3); }
+.history-what, .history-how { display: flex; flex-direction: column; min-width: 0; }
+.history-what span, .history-how span + span { font-size: var(--text-s); color: var(--ink-soft); }
+.history-how { align-items: flex-end; text-align: right; font-variant-numeric: tabular-nums; }
+.history-ending { font-weight: 600; }
+.history-row.is-won .history-ending { color: var(--green-6); }
+.history-row.is-won .history-ending::before { content: '★ '; color: var(--gold-deep); }
+.history-more { display: flex; justify-content: center; }
+
+.history-empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 24px; border-radius: var(--radius-l); background: var(--cream-0); border: 1.5px solid var(--cream-3); text-align: center; }
+.history-empty p { max-width: 30em; font-size: 1.1875rem; }
+.history-empty-art { display: flex; gap: 8px; opacity: 0.9; }
+.history-empty-art span { width: 104px; }
+.history-empty-art svg { display: block; width: 100%; height: auto; }
+
+/* The start panel is a column that scrolls: its parts must not be squashed to make room. */
+.history-summary { padding: 10px 16px; border-radius: var(--radius-m); background: var(--cream-0); border: 1.5px solid var(--cream-3); text-align: left; }
+.history-summary .history-tally dl { margin-top: 0; }
+.history-summary .history-tally p { text-align: center; }
+
+.history-backup-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.history-backup-buttons .btn { flex: 1 1 220px; min-height: 54px; }
+.history-dialog ul { margin: 10px 0 14px; padding-left: 1.3em; }
+.history-dialog li + li { margin-top: 4px; }
+.history-warning { margin-bottom: 10px; padding: 10px 14px; border-left: 5px solid var(--clay); border-radius: var(--radius-s); background: var(--cream-0); font-weight: 600; }

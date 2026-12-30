@@ -1,0 +1,186 @@
+/* The Video Poker table. Cards, buttons and the prompt come from the shared styles. */
+.videopoker {
+  display: grid;
+  /* The line of words, the cards and the coins stay together, in the middle of the height. */
+  grid-template:
+    'odds .' minmax(0, 1fr)
+    'odds prompt' auto
+    'odds felt' minmax(0, 360px)
+    'odds money' auto
+    'odds .' minmax(0, 1fr)
+    / minmax(290px, 34%) minmax(0, 1fr);
+  gap: 6px 14px;
+  padding: 14px 14px 12px;
+  overflow: hidden;
+}
+
+/* ---------- the odds ---------- */
+.videopoker-odds {
+  grid-area: odds;
+  align-self: center;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 14px 14px 12px;
+  border-radius: var(--radius-l);
+  background: var(--cream-0);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+}
+.videopoker-odds table { width: 100%; border-collapse: collapse; font-size: 1.3125rem; line-height: 1.2; }
+.videopoker-odds th, .videopoker-odds td { padding: 0 8px; height: 46px; text-align: left; }
+.videopoker-odds thead th { height: 34px; font-family: var(--font-heading); font-size: var(--text-l); color: var(--green-8); }
+.videopoker-odds thead th.videopoker-odds-bet { text-align: right; font-family: var(--font-body); font-size: var(--text-m); font-weight: 700; color: var(--ink); white-space: nowrap; }
+.videopoker-odds tbody tr { border-top: 1px solid var(--cream-3); }
+.videopoker-odds tbody th { font-weight: 600; }
+.videopoker-odds td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green-8); }
+/* The line the cards make: gold, heavier and pointed at, so that colour is not the only sign. */
+.videopoker-odds tr.is-lit { background: var(--gold); }
+.videopoker-odds tr.is-lit th, .videopoker-odds tr.is-lit td { color: var(--green-9); font-weight: 800; }
+.videopoker-odds tr.is-lit th::before { content: '▶ '; }
+/* What a hint is going for: a dashed ring, as for anything possible. */
+.videopoker-odds tr.is-aim { outline: 3px dashed var(--gold-deep); outline-offset: -3px; background: rgb(242 193 78 / 0.2); }
+.videopoker-odds-note { margin: 8px 8px 0; font-size: var(--text-s); line-height: 1.3; color: var(--ink-soft); }
+
+/* ---------- the table ---------- */
+.videopoker-prompt { grid-area: prompt; justify-self: center; align-self: center; max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; }
+.videopoker-felt { grid-area: felt; position: relative; min-height: 0; }
+.videopoker .videopoker-hold { position: absolute; width: var(--card-w); min-height: var(--touch); padding: 4px 0; white-space: nowrap; touch-action: manipulation; }
+.videopoker .videopoker-hold.is-held { background: var(--gold); border-color: var(--gold-deep); color: var(--ink); font-weight: 800; }
+.videopoker .videopoker-hold.is-suggested { outline: 4px dashed var(--gold); outline-offset: 2px; }
+
+/* A held card: ringed and lifted like any chosen card, and labelled. */
+.videopoker .card.videopoker-held::after {
+  content: '✓ Held';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3px 0;
+  border-radius: 0 0 calc(var(--card-w) * 0.075) calc(var(--card-w) * 0.075);
+  background: var(--gold);
+  color: var(--green-9);
+  font-size: max(1rem, calc(var(--card-w) * 0.17));
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+}
+.videopoker .card.videopoker-hinted::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 4px dashed var(--gold);
+  border-radius: calc(var(--card-w) * 0.075 + 7px);
+  pointer-events: none;
+}
+.videopoker .card.videopoker-pays .card-in { box-shadow: 0 0 0 5px var(--gold), 0 0 22px 4px rgb(242 193 78 / 0.7); }
+.videopoker .card.videopoker-hop { animation: videopoker-hop 700ms ease-in-out; }
+.videopoker-rare .card.videopoker-hop { animation-iteration-count: 3; }
+@keyframes videopoker-hop { 40% { translate: 0 calc(var(--card-h) * -0.1); } }
+
+/* ---------- the coins ---------- */
+.videopoker-money { grid-area: money; position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 160px; }
+.videopoker-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 10px; width: min(100%, 640px); margin: 0 auto; }
+.videopoker-controls[hidden], .videopoker-win[hidden] { display: none; }
+.videopoker-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 72px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--green-2);
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  color: var(--ink);
+  font-size: var(--text-m);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.videopoker-bank { cursor: pointer; touch-action: manipulation; }
+.videopoker-bank:disabled { cursor: default; color: var(--ink); opacity: 1; }
+.videopoker-bank:active:not(:disabled) { background: var(--green-1); }
+.videopoker-bank-words { display: flex; flex-direction: column; text-align: left; }
+.videopoker-small { font-size: var(--text-s); font-weight: 500; color: var(--ink-soft); }
+.videopoker-count { margin-left: auto; font-size: 2.25rem; line-height: 1; color: var(--green-8); font-variant-numeric: tabular-nums; }
+.videopoker-bet { flex-direction: column; gap: 6px; }
+.videopoker-slots { display: flex; gap: 6px; }
+.videopoker-slot { width: 30px; height: 30px; border: 2px dashed var(--green-2); border-radius: 50%; }
+.videopoker-coin, .videopoker-slot.is-full {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--gold-deep);
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: inset 0 0 0 4px var(--gold), inset 0 0 0 5.5px var(--gold-deep);
+}
+.videopoker-flying { position: fixed; z-index: 4000; pointer-events: none; }
+
+.videopoker-buttons { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 10px; }
+.videopoker-buttons .btn { min-height: 60px; padding: 6px 10px; touch-action: manipulation; }
+/* On the green table the main button is gold, and the others cream. */
+.videopoker .videopoker-main, .videopoker .videopoker-win .btn-primary { background: var(--gold); border-color: var(--gold-deep); color: var(--ink); }
+.videopoker .videopoker-main { font-size: var(--text-l); font-weight: 700; }
+.videopoker .videopoker-main:active:not(:disabled), .videopoker .videopoker-win .btn-primary:active { background: var(--gold); filter: brightness(0.92); }
+
+.videopoker-win {
+  width: min(100%, 580px);
+  margin: 0 auto;
+  padding: 14px 18px 16px;
+  border-radius: var(--radius-l);
+  background: var(--cream-1);
+  box-shadow: var(--shadow-2);
+  text-align: center;
+}
+.videopoker-win h2 { font-size: var(--text-l); }
+.videopoker-win p { margin: 6px 0 10px; font-size: var(--text-m); line-height: 1.3; }
+.videopoker-win-buttons { display: flex; gap: 10px; }
+.videopoker-win-buttons .btn { flex: 1; min-height: 54px; }
+
+/* Sideways on a tall enough screen, the odds take the height they can, to be read at arm's length. */
+@media (min-aspect-ratio: 1/1) and (min-height: 740px) {
+  .videopoker-odds table { font-size: var(--text-l); }
+  .videopoker-odds th, .videopoker-odds td { height: 56px; }
+  .videopoker-odds thead th { height: 44px; }
+}
+
+/* ---------- held upright: the odds across the top ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .videopoker {
+    grid-template:
+      'odds' auto
+      'prompt' auto
+      'felt' minmax(0, 1fr)
+      'money' auto
+      / minmax(0, 1fr);
+  }
+  .videopoker-odds { justify-self: center; width: min(100%, 560px); }
+  .videopoker-odds th, .videopoker-odds td { height: 38px; }
+}
+
+/* A phone: the same things, closer together. */
+@media (max-width: 560px) {
+  .videopoker { gap: 6px; padding: 8px 8px 6px; }
+  .videopoker-odds { padding: 6px 8px; border-radius: var(--radius-m); }
+  .videopoker-odds table { font-size: var(--text-s); }
+  .videopoker-odds th, .videopoker-odds td { height: 24px; padding: 0 6px; }
+  .videopoker-odds thead th { height: 24px; font-size: var(--text-m); }
+  .videopoker-odds thead th.videopoker-odds-bet { font-size: var(--text-s); }
+  .videopoker-odds-note { margin: 4px 6px 0; }
+  .videopoker .videopoker-prompt { font-size: var(--text-s); padding: 6px 12px; }
+  .videopoker .videopoker-hold { font-size: var(--text-s); }
+  .videopoker-money { min-height: 126px; }
+  .videopoker-controls { gap: 8px 6px; }
+  .videopoker-box { min-height: 60px; padding: 4px 8px; gap: 6px; font-size: var(--text-s); }
+  .videopoker-count { font-size: 1.75rem; }
+  .videopoker-slot, .videopoker-slot.is-full { width: 24px; height: 24px; }
+  .videopoker-bank .videopoker-coin { display: none; }
+  .videopoker-buttons { gap: 6px; }
+  .videopoker-buttons .btn { min-height: 52px; padding: 4px 6px; font-size: var(--text-s); }
+  .videopoker .videopoker-main { font-size: var(--text-m); }
+  .videopoker-win { padding: 8px 10px 10px; }
+  .videopoker-win h2 { font-size: var(--text-m); }
+  .videopoker-win p { margin: 4px 0 6px; font-size: var(--text-s); }
+  .videopoker-win-buttons .btn { min-height: 48px; }
+}

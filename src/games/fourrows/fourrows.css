@@ -1,0 +1,210 @@
+/* The Four Rows table. Dice and buttons come from the shared styles. */
+.fourrows {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 7px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ---------- the sheets ---------- */
+.fr-sheet {
+  --cell: clamp(22px, 2.8vh, 34px);
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 6px 8px 8px;
+  border-radius: var(--radius-m);
+  background: var(--cream-1);
+  box-shadow: var(--shadow-1);
+  border: 3px solid transparent;
+}
+.fr-sheet.is-active { border-color: var(--gold); }
+.fr-sheet.is-theirs { max-width: 760px; }
+.fr-sheet.is-mine { --cell: clamp(44px, 6.2vh, 70px); max-width: 1120px; gap: 5px; }
+.fr-title { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 0 4px; font-size: var(--text-s); }
+.fr-name { font-family: var(--font-heading); font-weight: 700; font-size: var(--text-l); color: var(--green-8); }
+.fr-misses { display: flex; align-items: center; gap: 4px; color: var(--ink-soft); }
+.fr-misses > span:first-child { margin-right: 2px; }
+.fr-miss { position: relative; width: 20px; height: 20px; border: 2px solid var(--ink-soft); border-radius: 5px; background: var(--cream-0); }
+.fr-sum { margin-left: auto; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.fr-total { font-size: var(--text-xl); line-height: 1; color: var(--green-9); font-variant-numeric: tabular-nums; }
+.is-theirs .fr-name { font-size: var(--text-m); }
+.is-theirs .fr-total { font-size: var(--text-l); }
+
+/* A row is a band of its colour: mark, eleven numbers, lock, score. */
+.fr-row {
+  --band: var(--green-6);
+  --on-band: var(--cream-0);
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) repeat(11, minmax(0, 1fr)) minmax(0, 0.7fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-s);
+  background: var(--band);
+}
+.fr-red { --band: #b3221e; }
+.fr-yellow { --band: #f6d05c; --on-band: var(--ink); }
+.fr-green { --band: #1f6b42; }
+.fr-blue { --band: #1f5a9e; }
+.fr-mark { display: grid; place-items: center; color: var(--on-band); }
+.fr-mark svg { width: min(70%, 30px); height: auto; }
+.fr-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: var(--cell);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cream-0);
+  color: var(--ink);
+  font-size: var(--text-s);
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+button.fr-cell { font-size: 1.75rem; cursor: pointer; touch-action: manipulation; }
+/* Passed by or gone: faded, and struck through lightly, not by colour alone. */
+.fr-cell.is-passed { background: rgb(255 253 247 / 0.5); color: rgb(34 48 42 / 0.6); }
+.fr-cell.is-passed::after { content: ''; position: absolute; left: 24%; right: 24%; top: 50%; border-top: 2px solid rgb(34 48 42 / 0.55); }
+/* A cross is drawn over the number, which can still be read. */
+.fr-cell.is-crossed { background: var(--cream-2); }
+.fr-cell.is-crossed::before, .fr-cell.is-crossed::after, .fr-miss.is-crossed::before, .fr-miss.is-crossed::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: calc(50% - 2px);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ink);
+  rotate: 45deg;
+  opacity: 0.85;
+}
+.fr-cell.is-crossed::after, .fr-miss.is-crossed::after { rotate: -45deg; }
+.fr-miss.is-crossed::before, .fr-miss.is-crossed::after { height: 3px; top: calc(50% - 1.5px); }
+.is-theirs .fr-cell.is-crossed::before, .is-theirs .fr-cell.is-crossed::after { height: 3px; top: calc(50% - 1.5px); left: 15%; right: 15%; }
+/* May be crossed off now: gold, ringed. */
+.fr-cell.is-open { background: var(--gold); box-shadow: inset 0 0 0 3px var(--green-9); animation: fr-breathe 1.4s ease-in-out 3; }
+.fr-cell.is-trying { background: var(--gold); animation: fr-drawn 260ms ease; }
+.fr-cell.is-hint { outline: 4px dashed var(--ink); outline-offset: -2px; animation: fr-breathe 1s ease-in-out 3; }
+.fr-cell.is-new { box-shadow: 0 0 0 3px var(--gold), inset 0 0 0 2px var(--green-9); }
+@keyframes fr-breathe { 50% { scale: 1.08; } }
+@keyframes fr-drawn { 40% { scale: 1.15; } }
+.fr-lock { position: relative; display: grid; place-items: center; height: var(--cell); border-radius: 50%; color: var(--on-band); }
+.fr-lock svg { width: min(80%, 28px); height: auto; }
+.fr-lock.is-crossed { background: var(--cream-0); color: var(--ink); box-shadow: 0 0 0 2px var(--ink); }
+.fr-score { gap: 1px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: var(--cell); border-radius: 8px; background: var(--cream-0); line-height: 1; overflow: hidden; white-space: nowrap; }
+.fr-score b { font-size: var(--text-l); font-variant-numeric: tabular-nums; color: var(--green-9); }
+.fr-score small { font-size: var(--text-s); color: var(--ink-soft); }
+.is-theirs .fr-score { flex-direction: row; gap: 6px; }
+.is-theirs .fr-score b { font-size: var(--text-m); }
+.is-theirs .fr-score small { display: none; }
+
+/* ---------- the dice and the words ---------- */
+.fr-middle { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+.fourrows .prompt { display: flex; flex-direction: column; align-items: center; max-width: 100%; padding: 6px 22px; border-radius: var(--radius-l); white-space: normal; text-align: center; line-height: 1.25; }
+.fr-step { font-size: var(--text-m); color: var(--ink-soft); }
+.fr-words { text-wrap: balance; }
+.fr-dice { --die: 64px; display: flex; justify-content: center; gap: 12px; }
+.fr-dice .die.is-idle { opacity: 0.5; }
+.fr-dice .die:nth-child(2) { margin-right: 16px; }
+/* A closed row's die has left the game: its place stays, empty. */
+.fr-dice .die.is-gone { visibility: hidden; }
+.fr-sums { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; min-height: 100px; align-content: center; }
+.fr-sums.is-waiting { visibility: hidden; }
+.fr-white, .fr-chip { display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: var(--radius-s); background: var(--cream-0); color: var(--ink); font-weight: 700; }
+.fr-white { gap: 10px; padding: 6px 20px; font-size: var(--text-xl); }
+.fr-white .fr-mini { width: 40px; height: 40px; }
+.fr-pair { display: flex; flex-direction: column; gap: 4px; }
+.fr-chip { min-height: 46px; min-width: 112px; padding: 2px 8px; border: 3px solid transparent; font-size: var(--text-l); cursor: pointer; touch-action: manipulation; }
+.fr-chip:disabled { cursor: default; color: var(--ink); opacity: 1; }
+.fr-chip.is-open { background: var(--gold); border-color: var(--green-9); }
+.fr-chip.is-no { opacity: 0.55; }
+.fr-mini { display: block; width: 28px; height: 28px; }
+.fr-mini svg { display: block; width: 100%; height: 100%; }
+.fr-said { margin: 0; min-height: 1.4em; max-width: 900px; color: var(--on-green); font-size: var(--text-s); font-weight: 600; text-align: center; text-wrap: balance; }
+
+/* ---------- the buttons ---------- */
+/* Sticky, so that where the table has to scroll (very large text, a small window) the buttons stay in view. */
+.fr-actions { position: sticky; bottom: 0; z-index: 2; display: flex; flex: none; justify-content: center; gap: 14px; min-height: 58px; }
+.fr-actions .btn { min-width: 200px; min-height: 56px; font-size: 1.25rem; touch-action: manipulation; box-shadow: var(--shadow-2); }
+.fr-actions .fr-gold { background: var(--gold); border-color: var(--gold-deep); color: var(--ink); font-weight: 700; }
+.fr-actions .fr-gold:active { background: var(--gold); filter: brightness(0.92); }
+.fr-actions .fr-cream { background: var(--cream-0); }
+.fr-actions .btn.is-hint { outline: 4px dashed var(--gold); outline-offset: 3px; }
+
+/* Sideways, the height is short: the dice and their sums stand side by side. */
+@media (min-aspect-ratio: 1/1) and (min-width: 940px) {
+  .fr-middle { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; justify-items: center; gap: 6px 18px; }
+  .fourrows .fr-middle .prompt, .fr-said { grid-column: 1 / -1; }
+}
+
+/* Sideways in a Safari tab the page is shorter still: everything closes up a little so nothing scrolls. */
+@media (min-aspect-ratio: 1/1) and (min-width: 940px) and (max-height: 810px) {
+  .fourrows { gap: 2px; padding-top: 4px; padding-bottom: 4px; }
+  .fr-sheet, .fr-sheet.is-mine { gap: 2px; padding-top: 3px; padding-bottom: 4px; }
+  .fr-middle { row-gap: 3px; }
+  .fourrows .fr-middle .prompt { padding-top: 2px; padding-bottom: 3px; }
+  .fr-dice { --die: 52px; }
+  .fr-sums { min-height: 94px; }
+  .fr-actions { min-height: 52px; }
+  .fr-actions .btn { min-height: 50px; }
+}
+
+/* ---------- held upright ---------- */
+@media (max-aspect-ratio: 1/1) and (min-width: 561px) {
+  .fr-dice { --die: 80px; gap: 16px; }
+}
+
+/* An iPad mini upright: the dice give up a little so that nothing has to scroll. */
+@media (max-aspect-ratio: 1/1) and (min-width: 561px) and (max-height: 1100px) {
+  .fr-dice { --die: 70px; }
+}
+
+/* A phone: each of your rows on two lines, so that every number is big enough to tap. */
+@media (max-width: 560px) {
+  .fourrows { gap: 6px; padding: 6px 5px; }
+  /* What you need to tap comes first; the computer's sheet follows. */
+  .fr-middle { order: -2; }
+  .fr-sheet.is-mine { order: -1; }
+  .fr-sheet { --cell: 19px; padding: 3px 3px 4px; gap: 2px; border-width: 2px; }
+  .fr-sheet.is-mine { --cell: 44px; gap: 3px; }
+  .fr-row { gap: 1px; padding: 2px; }
+  .is-theirs .fr-row { grid-template-columns: minmax(0, 0.7fr) repeat(11, minmax(0, 1fr)) minmax(0, 0.8fr) minmax(0, 1.4fr); }
+  .is-theirs .fr-cell { border-radius: 4px; }
+  .is-theirs .fr-lock svg { width: 14px; }
+  .fr-title { gap: 2px 8px; }
+  .fr-name, .is-theirs .fr-name { font-size: var(--text-s); }
+  .fr-total, .is-theirs .fr-total { font-size: var(--text-m); }
+  .fr-miss { width: 16px; height: 16px; }
+  .is-mine .fr-row { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 3px; }
+  .is-mine .fr-mark { grid-column: 1; grid-row: 1; height: 100%; }
+  /* The score sits on the band itself, with its word, so that it can't be taken for a number to tap. */
+  .is-mine .fr-score { grid-column: 1; grid-row: 2; height: 100%; background: none; }
+  .is-mine .fr-score b { color: var(--on-band); }
+  .is-mine .fr-score small { color: var(--on-band); font-size: 0; }
+  .is-mine .fr-score small::after { content: 'points'; font-size: 0.8125rem; }
+  .is-mine button.fr-cell { font-size: 1.375rem; }
+  .fr-middle { gap: 4px; }
+  .fourrows .prompt { padding: 4px 10px; font-size: var(--text-s); }
+  .fr-step { font-size: var(--text-s); }
+  .fr-dice { --die: 44px; gap: 8px; }
+  .fr-dice .die:nth-child(2) { margin-right: 8px; }
+  .fr-sums { gap: 4px; min-height: 96px; }
+  .fr-chip { min-width: 0; width: 88px; min-height: 44px; gap: 1px; padding: 0 1px; border-width: 2px; font-size: var(--text-s); }
+  .fr-mini { width: 20px; height: 20px; }
+  .fr-about { display: none; }
+  /* A solid strip at the foot, so that rows passing under it don't show round the buttons. */
+  .fr-actions { position: sticky; bottom: -6px; z-index: 2; align-self: stretch; align-items: center; min-height: 60px; margin: 0 -5px -6px; gap: 8px; background: var(--green-8); }
+  .fr-actions:empty { visibility: hidden; }
+  .fr-actions .btn { min-width: 140px; min-height: 48px; font-size: var(--text-m); }
+}

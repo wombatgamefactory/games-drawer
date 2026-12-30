@@ -1,0 +1,189 @@
+/* The picture, wherever it appears. */
+.rewards-jigsaw { display: block; width: 100%; height: 100%; overflow: visible; }
+.rewards-mount { fill: var(--cream-0); }
+.rewards-piece { stroke-linejoin: round; }
+.rewards-piece.is-covered { fill: var(--cream-1); stroke: var(--green-7); stroke-width: 1.5px; }
+.rewards-piece.is-earned { fill: none; stroke: var(--cream-0); stroke-width: 1px; }
+.rewards-piece.is-blank { fill: var(--green-2); }
+.rewards-earned { transition: opacity 1.2s ease; }
+.rewards-jigsaw.is-whole .rewards-earned { opacity: 0; }
+
+/* ---------- the home card ---------- */
+.rewards-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-l);
+  background: radial-gradient(ellipse at 50% 30%, var(--green-6), var(--green-7) 70%);
+  color: var(--on-green);
+  box-shadow: var(--shadow-1);
+}
+.rewards-card h2 { color: var(--on-green); text-align: center; }
+.rewards-stage { position: relative; flex: 1 1 0; min-height: 250px; }
+.rewards-stage .rewards-jigsaw { position: absolute; inset: 0; filter: drop-shadow(0 6px 12px rgb(10 30 20 / 0.32)); }
+.rewards-words { display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.rewards-count { min-height: 1.3em; font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; line-height: 1.3; }
+.rewards-note { font-size: 1.125rem; color: var(--on-green-soft); text-wrap: balance; }
+.rewards-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.rewards-buttons .btn { min-height: 54px; }
+.rewards-shelf { display: none; }
+.rewards-thumb {
+  flex: 0 1 31%;
+  min-width: 0;
+  height: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cream-0);
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgb(10 30 20 / 0.3);
+}
+.rewards-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+.rewards-shelf-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 8px 16px;
+  border: 1.5px dashed var(--green-2);
+  border-radius: var(--radius-m);
+  color: var(--on-green-soft);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+/* Where the card is tall there is room for a shelf of the latest finished pictures. */
+@media (min-aspect-ratio: 1/1) and (min-width: 701px) and (min-height: 760px) {
+  .rewards-shelf { display: flex; justify-content: center; gap: 10px; flex: none; height: 92px; }
+}
+
+/* Portrait iPad: the picture beside its words. */
+@media (max-aspect-ratio: 1/1) and (min-width: 701px) {
+  .rewards-card {
+    display: grid;
+    grid-template-columns: minmax(0, 58%) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 20px;
+  }
+  .rewards-stage { grid-column: 1; grid-row: 1 / 5; min-height: 0; aspect-ratio: var(--ratio, 4 / 3); max-height: 420px; width: 100%; align-self: center; }
+  .rewards-card h2 { grid-column: 2; grid-row: 1; align-self: end; }
+  .rewards-words { grid-column: 2; grid-row: 2; }
+  .rewards-buttons { grid-column: 2; grid-row: 3 / 5; grid-template-columns: minmax(0, 1fr); align-content: end; }
+}
+@media (max-width: 700px) {
+  .rewards-card { padding: 16px; }
+  .rewards-stage { flex: none; min-height: 0; width: 100%; aspect-ratio: var(--ratio, 4 / 3); max-height: 440px; }
+}
+
+/* ---------- the end of a game ---------- */
+.dialog-end:has(.rewards-end) { width: min(100%, 560px); }
+.rewards-end { display: grid; gap: 14px; }
+.rewards-tally { align-self: center; }
+.rewards-lines { margin: 0 auto; padding: 0; max-width: 330px; list-style: none; font-size: 1.1875rem; }
+.rewards-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--cream-3); text-align: left; }
+.rewards-amount { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--green-7); }
+.rewards-total { margin-top: 8px; font-family: var(--font-heading); font-weight: 700; font-size: 1.625rem; color: var(--green-8); }
+.rewards-end-picture { min-width: 0; }
+.rewards-end-stage { margin: 0 auto; width: 100%; max-width: 420px; aspect-ratio: var(--ratio, 4 / 3); max-height: 34vh; }
+.rewards-end-stage .rewards-jigsaw, .rewards-next-stage .rewards-jigsaw { filter: drop-shadow(0 3px 8px rgb(18 48 31 / 0.25)); }
+.rewards-end-count { margin-top: 10px; font-size: 1.125rem; color: var(--ink-soft); }
+.rewards-replayed { font-size: 1.1875rem; text-wrap: balance; }
+
+@media (min-aspect-ratio: 1/1) and (min-width: 701px) {
+  .dialog-end:has(.rewards-end-picture) { width: min(100%, 860px); }
+  .rewards-end:has(.rewards-end-picture) { grid-template-columns: minmax(250px, 2fr) 3fr; gap: 28px; align-items: center; }
+  .rewards-end-stage { max-height: 46vh; max-width: none; }
+}
+
+/* ---------- full screen ---------- */
+.rewards-overlay { padding: 0; place-items: stretch; background: var(--green-9); }
+.rewards-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: calc(var(--safe-top) + 20px) calc(var(--safe-right) + 20px) calc(var(--safe-bottom) + 20px) calc(var(--safe-left) + 20px);
+  color: var(--on-green);
+  text-align: center;
+}
+.rewards-box:focus-visible { outline: none; box-shadow: none; }
+.rewards-finished-stage, .rewards-viewer-stage { position: relative; flex: 1 1 0; width: 100%; min-height: 200px; }
+.rewards-finished-stage .rewards-jigsaw, .rewards-viewer-stage .rewards-jigsaw { position: absolute; inset: 0; }
+/* Once whole, the picture stands clear of its mount. */
+.rewards-finished-stage .rewards-mount { transition: opacity 1.2s ease; }
+.rewards-finished-stage .is-whole .rewards-mount { opacity: 0; }
+.rewards-finished-words { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.rewards-caption { font-family: var(--font-heading); font-size: 1.625rem; line-height: 1.3; text-wrap: balance; }
+.rewards-complete { font-size: 1.25rem; text-wrap: balance; }
+.rewards-finished .rewards-complete { color: var(--on-green-soft); }
+.rewards-finished-buttons, .rewards-viewer-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 10px; }
+.rewards-finished-buttons .btn { min-width: 210px; min-height: 56px; }
+.rewards-finished-buttons .btn-plain, .rewards-viewer-buttons .btn-plain { background: transparent; border-color: var(--green-2); color: var(--on-green); }
+.rewards-finished-buttons .btn-primary, .rewards-viewer-buttons .btn-primary { background: var(--cream-0); color: var(--green-9); }
+
+.rewards-next { background: rgb(18 48 31 / 0.9); }
+.rewards-next .rewards-box { justify-content: center; }
+.rewards-next-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 620px);
+  margin: auto;
+  padding: 26px;
+  border-radius: var(--radius-l);
+  background: var(--cream-1);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+.rewards-next-stage { width: 100%; aspect-ratio: 4 / 3; max-height: 55vh; }
+.rewards-repeat { font-family: var(--font-heading); font-size: 1.375rem; line-height: 1.35; color: var(--green-8); text-wrap: balance; }
+.rewards-next-card .btn { min-width: 220px; min-height: 56px; }
+
+.rewards-viewer-stage { touch-action: none; }
+.rewards-viewer-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.rewards-viewer-words { display: flex; flex-direction: column; gap: 4px; min-height: 5.5em; justify-content: center; }
+.rewards-date { font-size: 1.125rem; color: var(--on-green-soft); }
+.rewards-credit { font-size: 1.125rem; color: var(--on-green-soft); }
+.rewards-viewer-buttons .btn { min-width: 130px; min-height: 54px; }
+.rewards-viewer .rewards-missing { color: var(--on-green-soft); }
+
+/* ---------- the album ---------- */
+.rewards-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+.rewards-album:empty { display: none; }
+.rewards-album + .empty-note { margin-top: 20px; }
+.rewards-album-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 12px;
+  border: 1.5px solid var(--cream-3);
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+}
+.rewards-album-item:disabled { cursor: default; }
+.rewards-album-item.is-current { background: var(--green-1); border-color: var(--green-2); }
+.rewards-album-frame { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; min-height: 0; overflow: hidden; border-radius: 8px; }
+.rewards-album-frame img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.rewards-album-frame .rewards-jigsaw { width: 100%; height: 100%; min-height: 0; }
+.rewards-album-caption { font-family: var(--font-heading); font-size: 1.25rem; line-height: 1.3; color: var(--green-8); text-align: center; text-wrap: balance; }
+.rewards-album-line { font-size: 1.125rem; text-align: center; }
+.rewards-missing { padding: 16px; font-size: 1.125rem; color: var(--ink-soft); }
+
+/* ---------- how pieces work ---------- */
+.rewards-how { display: flex; flex-direction: column; gap: 14px; max-width: 760px; margin: 0 auto; }
+.rewards-how-part { display: flex; gap: 18px; align-items: flex-start; padding: 20px 24px; border-radius: var(--radius-l); background: var(--cream-0); border: 1.5px solid var(--cream-3); font-size: 1.25rem; line-height: 1.55; }
+.rewards-how-mark { flex: none; width: 38px; height: 38px; margin-top: 2px; }
+.rewards-how-mark svg { display: block; width: 100%; height: 100%; fill: var(--green-2); stroke: var(--green-7); stroke-width: 2; }
+@media (max-width: 560px) {
+  .rewards-how-part { gap: 12px; padding: 16px; font-size: 1.125rem; }
+  .rewards-how-mark { width: 26px; height: 26px; }
+}

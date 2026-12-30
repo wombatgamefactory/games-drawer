@@ -1,0 +1,106 @@
+/* The Euchre table. Cards and seats come from the shared styles. */
+.euchre .seat-plate { flex-direction: column; gap: 1px; padding: 5px 14px; border-radius: var(--radius-m); line-height: 1.2; text-align: center; }
+.euchre .seat-badges { display: flex; gap: 4px; }
+.euchre .seat-badges:empty { display: none; }
+.euchre .seat-badges .badge { margin: 0; }
+.euchre .bubble { font-size: var(--text-m); }
+/* The partner is at the very top, where there is width to spare but not height. */
+.euchre [data-seat='north'] .seat-plate { flex-direction: row; gap: 8px; }
+/* A panel needs the room, and everything your name plate says is on the boards too. */
+.euchre:has(.euchre-panel) [data-seat='south'] { visibility: hidden; }
+
+/* The left bower, plainly a trump. */
+.card.euchre-left::before {
+  content: attr(data-mark);
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 0;
+  border-radius: 0 0 calc(var(--card-w) * 0.075) calc(var(--card-w) * 0.075);
+  background: var(--gold);
+  color: var(--green-9);
+  font-size: max(0.8125rem, calc(var(--card-w) * 0.17));
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.card.euchre-winner .card-in { box-shadow: 0 0 0 5px var(--gold), 0 0 22px 4px rgb(242 193 78 / 0.7); }
+
+/* Always on view: the score, and what this hand is. */
+.euchre-board {
+  position: absolute;
+  top: 10px;
+  z-index: 1200;
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font-size: var(--text-m);
+  line-height: 1.3;
+  pointer-events: none;
+}
+.euchre-score { left: 10px; border-collapse: separate; border-spacing: 0; padding: 6px 12px 8px; }
+.euchre-score th, .euchre-score td { padding: 0 7px; text-align: center; }
+.euchre-score thead th { font-size: var(--text-s); font-weight: 600; color: var(--ink-soft); }
+.euchre-score tbody th { padding-left: 0; text-align: left; font-weight: 600; }
+.euchre-score td { min-width: 42px; font-size: 1.75rem; font-weight: 700; line-height: 1.15; color: var(--green-8); font-variant-numeric: tabular-nums; }
+.euchre-call { right: 10px; min-width: 210px; padding: 10px 16px; }
+.euchre-trumps { display: flex; align-items: center; gap: 8px; min-height: 34px; font-size: 1.25rem; font-weight: 700; color: var(--green-9); }
+.euchre-none { font-weight: 600; color: var(--ink-soft); }
+.euchre-caller { font-weight: 700; }
+.euchre-caller:empty { display: none; }
+.euchre-suit { display: inline-flex; flex: none; width: 1.5em; height: 1.5em; }
+.euchre-suit svg { width: 100%; height: 100%; }
+
+/* Bidding, throwing away and the end of a hand: on the table, just above your cards. */
+.euchre-panel {
+  position: absolute;
+  z-index: 1500;
+  left: 50%;
+  bottom: calc(var(--euchre-card-h, 140px) * 1.08 + 12px);
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: max-content;
+  max-width: min(580px, calc(100% - 20px));
+  padding: 14px 20px 16px;
+  border-radius: var(--radius-l);
+  background: var(--cream-1);
+  box-shadow: var(--shadow-2);
+  text-align: center;
+}
+.euchre-panel h2 { font-size: var(--text-l); }
+.euchre-panel p { margin: 0; font-size: var(--text-m); }
+.euchre-panel .euchre-or { margin-top: 4px; font-size: var(--text-s); color: var(--ink-soft); }
+.euchre-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.euchre-buttons .btn { flex: 1 1 auto; min-height: 52px; }
+.euchre-panel .btn-primary { background: var(--gold); border-color: var(--gold-deep); color: var(--ink); }
+.euchre-panel .btn-primary:active:not(:disabled) { background: var(--gold); filter: brightness(0.92); }
+.euchre-suits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(560px, 100%); margin: 0 auto; gap: 8px; }
+.euchre-suits .btn { gap: 4px; padding: 8px 4px; white-space: nowrap; font-size: var(--text-s); }
+.euchre-panel-discard { bottom: calc(var(--euchre-card-h, 140px) * 1.14 + 16px); }
+
+/* A narrow screen: smaller boards and buttons, the same words. */
+@media (max-width: 560px) {
+  .euchre-board { top: 6px; font-size: var(--text-s); }
+  .euchre-score { left: 6px; padding: 4px 8px 6px; }
+  .euchre-score th, .euchre-score td { padding: 0 3px; }
+  .euchre-score td { min-width: 30px; font-size: 1.375rem; }
+  .euchre-call { right: 6px; min-width: 0; max-width: 182px; padding: 6px 10px; }
+  .euchre-trumps { font-size: var(--text-s); gap: 4px; min-height: 26px; }
+  .euchre .seat-plate { padding: 3px 7px; }
+  .euchre .seat-name { font-size: var(--text-s); }
+  .euchre .badge { padding: 0 6px; }
+  .euchre .prompt { font-size: var(--text-s); padding: 6px 12px; }
+  .euchre-panel { width: calc(100% - 16px); padding: 10px 10px 12px; gap: 6px; }
+  .euchre-panel h2 { font-size: var(--text-m); }
+  .euchre-panel p { font-size: var(--text-s); }
+  .euchre-buttons { gap: 6px; }
+  .euchre-buttons .btn { min-height: 48px; padding: 6px 10px; font-size: var(--text-s); }
+  .euchre-suits .btn { flex-direction: column; gap: 2px; padding: 4px; white-space: normal; border-radius: 16px; }
+}

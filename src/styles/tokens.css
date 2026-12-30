@@ -1,0 +1,71 @@
+/* Design tokens. Use these names, never raw colours, so that every game matches. */
+:root {
+  /* Cream: pages and cards */
+  --cream-0: #fffdf7;
+  --cream-1: #f7f0e2;
+  --cream-2: #efe5d0;
+  --cream-3: #dfd1b4;
+
+  /* Green: the table, headings and main buttons */
+  --green-1: #e3ecdf;
+  --green-2: #b9cbbd;
+  --green-5: #3d7a61;
+  --green-6: #2f6a53;
+  --green-7: #24533f;
+  --green-8: #1b4131;
+  --green-9: #12301f;
+
+  /* Accents: gold marks what is chosen or possible; clay is for warmth, never for errors alone */
+  --gold: #f2c14e;
+  --gold-deep: #8a5a00;
+  --clay: #b4502f;
+
+  --ink: #22302a;
+  --ink-soft: #55635b;
+  --on-green: #fdf8ec;
+  --on-green-soft: #d3e2d6;
+
+  /* Suits. Shapes always tell them apart as well. */
+  --suit-S: #1d2a26;
+  --suit-C: #1d2a26;
+  --suit-H: #b3221e;
+  --suit-D: #b3221e;
+
+  /* Type. The rounded and serif faces are the iPad's own; other devices fall back to theirs. */
+  --font-body: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: ui-serif, 'New York', 'Iowan Old Style', Georgia, serif;
+  --font-card: -apple-system, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --text-s: 1rem;
+  --text-m: 1.125rem;
+  --text-l: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-xxl: 2.25rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+  --shadow-1: 0 1px 2px rgb(34 48 42 / 0.12), 0 3px 10px rgb(34 48 42 / 0.08);
+  --shadow-2: 0 8px 30px rgb(18 48 31 / 0.28);
+
+  /* Smallest thing a finger should have to hit */
+  --touch: 48px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+:root[data-suits='four'] {
+  --suit-S: #1d2a26;
+  --suit-H: #b3221e;
+  --suit-D: #1f5fa8;
+  --suit-C: #1d7040;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "games-drawer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Games Drawer: ten quiet games for the iPad, with a picture to uncover as you play.",
+  "author": "Wombat Game Factory",
+  "license": "UNLICENSED",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/run.mjs dev",
+    "typecheck": "node scripts/run.mjs typecheck",
+    "test": "node scripts/run.mjs unit",
+    "build": "node scripts/run.mjs build",
+    "preview": "node scripts/run.mjs preview",
+    "test:browser": "node scripts/run.mjs browser",
+    "test:built": "node scripts/run.mjs built",
+    "check": "node scripts/run.mjs check",
+    "icons": "node scripts/make-icons.mjs",
+    "postinstall": "node scripts/keep-out-of-sync.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.0",
+    "@types/node": "^24.0.0",
+    "fake-indexeddb": "^6.2.9",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

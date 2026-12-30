@@ -1,0 +1,43 @@
+/* The shared dice. Set --die on an ancestor to size them. */
+.die {
+  --die-size: var(--die, 72px);
+  position: relative;
+  flex: none;
+  width: var(--die-size);
+  height: var(--die-size);
+  padding: 0;
+  border: 0;
+  border-radius: 19%;
+  background: none;
+  touch-action: manipulation;
+}
+button.die { cursor: pointer; }
+.die-holder { display: block; width: 100%; height: 100%; pointer-events: none; }
+.die-face { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 3px rgb(9 30 19 / 0.4)); }
+.die-mark { fill: currentColor; }
+
+.die-tag { display: none; }
+/* Kept: ringed, lifted and labelled, so that colour is not the only sign. */
+.die.is-kept { translate: 0 calc(var(--die-size) * -0.08); box-shadow: 0 0 0 5px var(--gold), 0 10px 16px rgb(9 30 19 / 0.45); }
+.die.is-kept .die-tag {
+  display: block;
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  translate: -50% 0;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--green-9);
+  font-size: var(--text-s);
+  font-weight: 800;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.die.is-tumbling .die-holder { animation: die-tumble 300ms linear infinite; }
+@keyframes die-tumble {
+  0% { rotate: 0deg; scale: 1; }
+  25% { rotate: -14deg; scale: 0.92; }
+  75% { rotate: 14deg; scale: 1.04; }
+  100% { rotate: 0deg; scale: 1; }
+}

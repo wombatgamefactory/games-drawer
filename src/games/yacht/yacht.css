@@ -1,0 +1,148 @@
+/* The Yacht table. Dice and buttons come from the shared styles. */
+.yacht {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+
+/* ---------- the cards ---------- */
+.yacht-sheet {
+  --row: 80px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-self: center;
+  gap: 8px 10px;
+  height: 100%;
+  max-height: 760px;
+  min-height: 0;
+}
+.yacht-block {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 4px 6px 6px;
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  box-shadow: var(--shadow-1);
+}
+.yacht-totals .yacht-row { gap: 10px; }
+.yacht-totals { grid-column: 1 / -1; padding: 0 6px; border-radius: var(--radius-m); background: var(--cream-1); box-shadow: var(--shadow-1); }
+/* A row: what you have, then what the computer has. */
+.yacht-row {
+  --theirs: 5.3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--theirs);
+  flex: 1 1 0;
+  align-items: stretch;
+  gap: 4px;
+  min-height: 0;
+  max-height: var(--row);
+}
+.yacht-row + .yacht-row { border-top: 1px solid var(--cream-3); }
+.yacht-head { flex: 0 0 auto; color: var(--ink-soft); font-size: var(--text-s); font-weight: 700; }
+.yacht-headings, .yacht-box, .yacht-footname { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; align-items: center; gap: 4px; min-width: 0; }
+.yacht-headings > span:last-child { text-align: center; }
+.yacht-them { align-self: center; text-align: center; overflow: hidden; }
+.yacht-box {
+  min-height: 44px;
+  margin: 2px 0;
+  padding: 0 0 0 4px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.yacht-footname { padding-left: 4px; }
+.yacht-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: var(--text-l); font-weight: 600; line-height: 1.1; }
+.yacht-pipface { flex: none; width: 30px; height: 30px; }
+.yacht-pipface svg { display: block; width: 100%; height: 100%; }
+.yacht-value, .yacht-theirs {
+  display: grid;
+  place-items: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.yacht-box .yacht-value { align-self: stretch; margin: 1px 0; border-radius: var(--radius-s); border: 2px solid transparent; }
+/* An empty box: a plain blank to be filled. */
+.yacht-box:not(.is-filled) .yacht-value { border-color: var(--cream-3); background: var(--cream-1); }
+.yacht-theirs { margin: 3px 0; border-radius: var(--radius-s); background: var(--cream-2); color: var(--ink-soft); }
+.yacht-box.is-filled .yacht-value { color: var(--green-9); }
+/* What the dice would score: smaller, soft, in a dashed box, so that it is never taken for a score. */
+.yacht-box.is-offer .yacht-value { border: 2px dashed var(--green-5); background: var(--green-1); color: var(--green-7); font-size: 1.5rem; font-weight: 700; }
+.yacht-box.is-offer.is-nought .yacht-value { border-color: var(--cream-3); background: var(--cream-0); color: var(--ink-soft); font-weight: 500; }
+.yacht-box.is-barred { opacity: 0.45; }
+.yacht-box.is-hint { background: var(--gold); box-shadow: 0 0 0 3px var(--gold-deep); }
+.yacht-box.is-hint .yacht-value { border-style: solid; background: var(--cream-0); }
+.yacht-box:active { background: var(--green-1); }
+.yacht-value.is-new, .yacht-theirs.is-new, .yacht-box.is-new .yacht-value { background: var(--gold); color: var(--green-9); animation: yacht-pop 500ms ease; }
+@keyframes yacht-pop { 40% { scale: 1.25; } }
+.yacht-foot .yacht-name { font-size: var(--text-m); }
+.yacht-foot .yacht-name > span:first-child { display: flex; flex-direction: column; }
+.yacht-foot small { font-size: var(--text-s); font-weight: 500; color: var(--ink-soft); }
+.yacht-foot .yacht-value, .yacht-foot .yacht-theirs { font-size: 1.5rem; }
+.yacht-foot.is-upper .yacht-name { flex-wrap: wrap; row-gap: 3px; }
+.yacht-meter { flex-basis: 100%; height: 8px; border-radius: 4px; background: var(--cream-2); overflow: hidden; }
+.yacht-meter > span { display: block; height: 100%; background: var(--green-5); transition: width 300ms ease; }
+.yacht-foot.is-total .yacht-row, .yacht-totals .yacht-row { min-height: 52px; }
+.yacht-foot.is-total .yacht-name { font-family: var(--font-heading); font-size: var(--text-xl); color: var(--green-8); }
+.yacht-foot.is-total small { display: none; }
+.yacht-foot.is-total .yacht-value, .yacht-foot.is-total .yacht-theirs { font-size: 2.25rem; }
+/* The totals line up with the lower card's columns. */
+.yacht-sheet.is-theirs .yacht-them { color: var(--green-9); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 4px; }
+
+/* ---------- the dice ---------- */
+.yacht-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-width: 0; min-height: 0; }
+.yacht .prompt { max-width: 100%; white-space: normal; text-align: center; text-wrap: balance; border-radius: var(--radius-l); min-height: 3.4em; display: flex; align-items: center; justify-content: center; }
+.yacht-dice { --die: clamp(56px, 6.2vw, 80px); display: flex; justify-content: center; gap: clamp(8px, 1.1vw, 14px); padding: 8px 0 12px; }
+.yacht-dice.is-spent .die-holder { opacity: 0.5; }
+.yacht .die.is-suggested { outline: 4px dashed var(--gold); outline-offset: 7px; }
+.yacht .yacht-throw { min-width: min(100%, 280px); min-height: 66px; background: var(--gold); border-color: var(--gold-deep); color: var(--ink); font-size: var(--text-l); font-weight: 700; touch-action: manipulation; }
+.yacht .yacht-throw:active:not(:disabled) { background: var(--gold); filter: brightness(0.92); }
+.yacht-said { margin: 0; min-height: 2.6em; color: var(--on-green); font-size: var(--text-m); font-weight: 600; text-align: center; text-wrap: balance; }
+
+/* ---------- held upright: the cards above, the dice below ---------- */
+@media (max-aspect-ratio: 1/1) {
+  .yacht { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .yacht-sheet { width: 100%; max-width: 860px; justify-self: center; }
+  .yacht-side { gap: 14px; }
+  .yacht-dice { --die: clamp(56px, 12vw, 104px); gap: clamp(10px, 2.4vw, 22px); }
+  .yacht .prompt { min-height: 0; }
+  .yacht-said { min-height: 1.3em; }
+}
+
+/* A phone: the same things, closer together. */
+@media (max-width: 560px) {
+  .yacht { gap: 4px; padding: 6px; }
+  .yacht-sheet { gap: 4px; max-height: none; }
+  .yacht-block { padding: 2px 3px 3px; border-radius: var(--radius-s); }
+  .yacht-row { --theirs: 2.6rem; gap: 2px; }
+  .yacht-totals .yacht-row { gap: 4px; }
+  .yacht-headings, .yacht-box, .yacht-footname { grid-template-columns: minmax(0, 1fr) 2.5rem; gap: 2px; }
+  .yacht-them { font-size: 0; }
+  .yacht-them::after { content: 'Comp.'; font-size: 0.875rem; }
+  .yacht-wide { display: none; }
+  .yacht-name, .yacht-foot .yacht-name { gap: 4px; font-size: var(--text-s); }
+  .yacht-pipface { width: 20px; height: 20px; }
+  .yacht-value, .yacht-theirs, .yacht-box.is-offer .yacht-value, .yacht-foot .yacht-value, .yacht-foot .yacht-theirs { font-size: 1.25rem; }
+  .yacht-foot small { display: none; }
+  .yacht-foot.is-upper small { display: block; font-size: 0.875rem; line-height: 1.1; }
+  .yacht-foot .yacht-name { line-height: 1.05; }
+  .yacht-foot.is-upper .yacht-name { row-gap: 1px; }
+  .yacht-meter { height: 4px; }
+  .yacht-foot.is-total .yacht-name { font-size: var(--text-l); }
+  .yacht-foot.is-total .yacht-value, .yacht-foot.is-total .yacht-theirs { font-size: 1.375rem; }
+  .yacht-totals .yacht-row { min-height: 40px; }
+  .yacht-side { gap: 6px; }
+  .yacht .prompt { font-size: var(--text-s); padding: 4px 12px; }
+  .yacht-dice { --die: 56px; padding: 6px 0 10px; }
+  .yacht .yacht-throw { min-height: 50px; font-size: var(--text-m); }
+  .yacht-said { font-size: var(--text-s); }
+}

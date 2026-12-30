@@ -1,0 +1,103 @@
+/* The card table (src/table). Sizes come from --card-w and --card-h, set by CardStage. */
+.stage { position: absolute; inset: 0; overflow: hidden; touch-action: none; isolation: isolate; }
+
+.card, .slot { position: absolute; top: 0; left: 0; width: var(--card-w); height: var(--card-h); transform-origin: 0 0; border-radius: calc(var(--card-w) * 0.075); }
+.card { cursor: pointer; translate: 0 0; transition: translate 140ms ease; }
+.card-in {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cream-0);
+  box-shadow: 0 0 0 1px rgb(34 48 42 / 0.3), 0 1px 3px rgb(18 48 31 / 0.35);
+  overflow: hidden;
+}
+.card-face { display: block; width: 100%; height: 100%; pointer-events: none; }
+.card-rank { font: 700 34px var(--font-card); letter-spacing: -0.02em; }
+.is-down .card-in { background: var(--card-back) center / 100% 100% no-repeat; }
+.is-down .card-face { visibility: hidden; }
+.is-down { cursor: default; }
+.is-buried { visibility: hidden; }
+.is-gone { opacity: 0; pointer-events: none; }
+.is-lifted .card-in { box-shadow: 0 0 0 1px rgb(34 48 42 / 0.3), 0 12px 22px rgb(9 30 19 / 0.45); }
+.card:focus-visible { outline: none; }
+.card:focus-visible .card-in { box-shadow: 0 0 0 4px var(--gold); }
+
+/* Chosen, possible and suggested: each has its own shape as well as gold. */
+.is-selected { translate: 0 calc(var(--card-h) * -0.045); }
+.is-selected .card-in { box-shadow: 0 0 0 4px var(--gold), 0 8px 16px rgb(9 30 19 / 0.4); }
+.card.is-target::after, .slot.is-target::after, .card.is-hint-target::after, .slot.is-hint-target::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: calc(var(--card-w) * 0.075 + 5px);
+  border: 4px dashed var(--gold);
+  background: rgb(242 193 78 / 0.16);
+  pointer-events: none;
+}
+.is-hint .card-in { box-shadow: 0 0 0 5px var(--gold), 0 0 22px 4px rgb(242 193 78 / 0.7); }
+.is-hint { animation: nudge 900ms ease-in-out 2; }
+@keyframes nudge { 50% { translate: 0 calc(var(--card-h) * -0.05); } }
+.is-dim .card-in::after { content: ''; position: absolute; inset: 0; background: rgb(60 80 70 / 0.42); }
+
+.slot { display: grid; place-items: center; border: 2px solid rgb(253 248 236 / 0.42); background: rgb(9 30 19 / 0.14); color: rgb(253 248 236 / 0.6); }
+.slot svg { width: 52%; fill: currentColor; }
+.slot .slot-again { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.slot span { font-size: calc(var(--card-w) * 0.2); font-weight: 600; text-align: center; }
+
+.pinned { position: absolute; top: 0; left: 0; z-index: 900; }
+
+/* ---------- seats, speech, score, prompt (src/table/seats.ts) ---------- */
+.seat { pointer-events: none; width: max-content; }
+.seat:not(.pinned) { position: relative; }
+.seat-plate {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgb(18 48 31 / 0.72);
+  color: var(--on-green);
+  white-space: nowrap;
+  border: 3px solid transparent;
+}
+.seat.is-active .seat-plate { border-color: var(--gold); }
+.seat-name { font-weight: 700; font-size: 1.1875rem; }
+.seat-note { color: var(--on-green-soft); }
+.seat-note:empty { display: none; }
+.badge { display: inline-block; padding: 1px 10px; margin-right: 4px; border-radius: 999px; background: var(--gold); color: var(--green-9); font-size: var(--text-s); font-weight: 700; }
+.bubble {
+  position: absolute;
+  z-index: 950;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 18px;
+  border-radius: 20px;
+  background: var(--cream-0);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+  font-size: 1.25rem;
+  font-weight: 600;
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 160ms ease, scale 160ms ease;
+}
+.bubble.is-shown { opacity: 1; scale: 1; }
+.bubble::after { content: ''; position: absolute; width: 16px; height: 16px; background: inherit; rotate: 45deg; }
+.bubble-above { bottom: calc(100% + 14px); left: 50%; translate: -50% 0; }
+.bubble-above::after { bottom: -7px; left: calc(50% - 8px); }
+.bubble-below { top: calc(100% + 14px); left: 50%; translate: -50% 0; }
+.bubble-below::after { top: -7px; left: calc(50% - 8px); }
+.bubble-right { left: calc(100% + 14px); top: 50%; translate: 0 -50%; }
+.bubble-right::after { left: -7px; top: calc(50% - 8px); }
+.bubble-left { right: calc(100% + 14px); top: 50%; translate: 0 -50%; }
+.bubble-left::after { right: -7px; top: calc(50% - 8px); }
+
+.scoreboard { display: flex; align-items: center; gap: 6px 18px; padding: 8px 18px; border-radius: var(--radius-m); background: var(--cream-0); box-shadow: var(--shadow-1); pointer-events: none; }
+.score-side { display: flex; flex-direction: column; align-items: center; min-width: 58px; }
+.score-label { font-size: var(--text-s); color: var(--ink-soft); }
+.score-value { font-size: 2rem; font-weight: 700; line-height: 1; color: var(--green-8); font-variant-numeric: tabular-nums; }
+.score-value.is-changed { animation: pop 420ms ease; }
+.score-target { font-size: var(--text-s); color: var(--ink-soft); max-width: 90px; }
+@keyframes pop { 40% { scale: 1.45; color: var(--clay); } }
+.prompt { padding: 8px 22px; border-radius: 999px; background: var(--cream-0); color: var(--green-8); font-size: 1.25rem; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow-1); pointer-events: none; }
+.prompt.is-empty { visibility: hidden; }

@@ -1,0 +1,175 @@
+/* The board takes all the room it can; the pad goes beside it (landscape) or below it. */
+.sudoku { position: absolute; inset: 0; container-type: size; }
+.sudoku-layout {
+  --side: 340px;
+  --gap: 24px;
+  --board: min(100cqh - 24px, 100cqw - var(--side) - var(--gap) - 32px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap);
+  height: 100%;
+}
+
+/* ---------- the board ---------- */
+.sudoku-board {
+  flex: none;
+  width: var(--board);
+  height: var(--board);
+  container-type: size;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--green-9);
+  box-shadow: var(--shadow-2);
+}
+.sudoku-box { display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--green-2); }
+.sudoku-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--cream-0);
+  cursor: pointer;
+  line-height: 1;
+}
+.sudoku-figure { position: relative; z-index: 1; display: grid; place-items: center; width: 82%; height: 82%; border-radius: 50%; font-size: 7cqw; }
+/* Clues: heavy, upright, on a shaded square. The player's own: lighter, sloping serif, on a plain one. */
+.is-given { background: var(--cream-2); }
+.is-given .sudoku-figure { font-family: var(--font-card); font-weight: 800; color: var(--ink); }
+.is-entered .sudoku-figure { font-family: var(--font-heading); font-style: italic; font-weight: 400; font-size: 7.6cqw; color: var(--green-6); }
+
+.sudoku-cell.is-lit { background: var(--green-1); }
+.sudoku-cell.is-given.is-lit { background: #d5dcc6; }
+.sudoku-cell.is-match .sudoku-figure { background: var(--gold); color: var(--green-9); }
+.sudoku-cell.is-chosen { background: #fbe7b0; box-shadow: inset 0 0 0 max(3px, 0.65cqw) var(--gold-deep); z-index: 2; }
+
+/* A mistake: a dashed frame, a struck number and a mark in the corner, so it doesn't rest on colour. */
+.sudoku-cell.is-wrong, .sudoku-cell.is-clash { background: #f8ddd0; outline: max(2px, 0.4cqw) dashed var(--clay); outline-offset: calc(-1 * max(3px, 0.8cqw)); }
+.is-wrong .sudoku-figure, .is-clash .sudoku-figure { text-decoration: underline wavy var(--clay); text-decoration-thickness: max(1.5px, 0.3cqw); text-underline-offset: 0.12em; text-decoration-skip-ink: none; color: var(--clay); }
+.sudoku-cell.is-wrong::after, .sudoku-cell.is-clash::after {
+  content: '!';
+  position: absolute;
+  z-index: 2;
+  top: 4%;
+  right: 4%;
+  display: grid;
+  place-items: center;
+  width: 30%;
+  height: 30%;
+  border-radius: 50%;
+  background: var(--clay);
+  color: var(--cream-0);
+  font: 800 2.6cqw / 1 var(--font-card);
+}
+.sudoku-cell.is-chosen.is-wrong, .sudoku-cell.is-chosen.is-clash { box-shadow: inset 0 0 0 max(3px, 0.65cqw) var(--gold-deep); outline: none; }
+.sudoku-cell.is-focus.is-wrong { outline: none; }
+
+.sudoku-notes { display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); width: 90%; height: 90%; font: 600 2.85cqw / 1 var(--font-card); color: var(--ink-soft); }
+.sudoku-notes > span { display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: 30%; }
+.sudoku-notes > .is-match { background: var(--gold); color: var(--green-9); font-weight: 800; }
+/* A number being ruled out: struck corner to corner, so that the figure can still be read. */
+.sudoku-notes > .is-out { background: linear-gradient(to top right, transparent 44%, var(--clay) 44% 56%, transparent 56%), var(--cream-0); color: var(--ink); font-weight: 800; }
+
+/* What a hint speaks of: its rows and boxes washed in gold, the squares it means ringed, the reasons circled. */
+.sudoku-cell.is-lit.is-focus, .sudoku-cell.is-focus { background: #fbe29a; box-shadow: inset 0 0 0 max(4px, 0.9cqw) var(--gold-deep); z-index: 2; }
+.sudoku-board:has(.is-focus) .sudoku-cell.is-lit:not(.is-focus) { background: #fcf0cc; }
+.sudoku-board:has(.is-focus) .sudoku-cell.is-given.is-lit:not(.is-focus) { background: #f1e2b6; }
+.is-because .sudoku-figure { box-shadow: 0 0 0 max(2px, 0.5cqw) var(--gold-deep); background: var(--gold); color: var(--green-9); }
+.sudoku-cell.is-struck:not(.is-focus) { outline: max(2px, 0.4cqw) dashed var(--clay); outline-offset: calc(-1 * max(2px, 0.5cqw)); }
+
+/* ---------- beside the board ---------- */
+.sudoku-side { display: flex; flex-direction: column; gap: 14px; width: var(--side); }
+.sudoku-say {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 168px;
+  padding: 10px 18px;
+  overflow-y: auto;
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  color: var(--green-8);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: var(--shadow-1);
+}
+.sudoku-say.is-hint { background: linear-gradient(to right, var(--gold) 9px, var(--cream-0) 9px); color: var(--ink); font-weight: 500; }
+.sudoku-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sudoku-number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: 88px;
+  padding: 0;
+  border: 3px solid var(--cream-3);
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  color: var(--green-9);
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+}
+.sudoku-number:active { transform: scale(0.95); }
+.sudoku-number-figure { font: 700 2.25rem / 1 var(--font-card); }
+.sudoku-number-left { font-size: var(--text-s); line-height: 1.1; color: var(--ink-soft); white-space: nowrap; }
+.sudoku-number.is-done { background: var(--cream-2); }
+.sudoku-number.is-done .sudoku-number-figure { opacity: 0.45; }
+.sudoku-number.is-held { border-color: var(--gold-deep); background: var(--gold); box-shadow: 0 0 0 3px var(--gold); }
+.sudoku-number.is-held .sudoku-number-left { color: var(--green-9); font-weight: 700; }
+/* With notes on, the figures are drawn as pencilled ones. */
+.is-noting .sudoku-number { border-style: dashed; border-color: var(--green-2); }
+.is-noting .sudoku-number-figure { font-weight: 400; font-size: 1.75rem; }
+.is-noting .sudoku-number.is-held { border-color: var(--gold-deep); }
+
+.sudoku-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sudoku-tools .btn { flex-direction: column; gap: 2px; min-height: 64px; padding: 6px 4px; border-radius: var(--radius-m); font-size: var(--text-s); white-space: nowrap; }
+.sudoku-tools .btn.is-on { border: 3px solid var(--gold-deep); background: var(--gold); color: var(--green-9); }
+.sudoku-tools [data-id='notes']::before { content: '✎'; font-size: 1.5rem; line-height: 1.1; }
+
+/* ---------- portrait: the pad below ---------- */
+@container (max-aspect-ratio: 1/1) {
+  .sudoku-layout {
+    --below: 272px;
+    --board: min(100cqw - 20px, 100cqh - var(--below) - 20px);
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sudoku-side { width: max(var(--board), min(100cqw - 20px, 560px)); gap: 10px; }
+  .sudoku-say { height: 84px; }
+  .sudoku-pad { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px; }
+  .sudoku-number { height: 92px; }
+  .sudoku-tools .btn { flex-direction: row; gap: 8px; min-height: 56px; font-size: var(--text-m); }
+}
+
+/* A phone: two rows of numbers. */
+@container (max-width: 560px) and (max-aspect-ratio: 1/1) {
+  .sudoku-layout { --below: 290px; --board: min(100cqw - 8px, 100cqh - var(--below)); gap: 8px; }
+  .sudoku-board { gap: 2px; padding: 3px; }
+  .sudoku-side { width: calc(100cqw - 16px); gap: 8px; }
+  .sudoku-say { height: 104px; padding: 6px 12px 6px 16px; font-size: 1rem; }
+  .sudoku-pad { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .sudoku-number { height: 56px; }
+  .sudoku-number-figure { font-size: 1.625rem; }
+  .sudoku-number-left { font-size: 0.8125rem; }
+  .sudoku-tools { gap: 6px; }
+  .sudoku-tools .btn { gap: 4px; min-height: 48px; font-size: var(--text-s); }
+  .sudoku-tools .btn-icon { display: none; }
+}
+
+/* ---------- the finish: one quiet wave across the board ---------- */
+.sudoku-board.is-solved .sudoku-cell { animation: sudoku-wave 700ms ease both; }
+.sudoku-board.is-solved .sudoku-box:nth-child(2) .sudoku-cell, .sudoku-board.is-solved .sudoku-box:nth-child(4) .sudoku-cell { animation-delay: 130ms; }
+.sudoku-board.is-solved .sudoku-box:nth-child(3) .sudoku-cell, .sudoku-board.is-solved .sudoku-box:nth-child(5) .sudoku-cell, .sudoku-board.is-solved .sudoku-box:nth-child(7) .sudoku-cell { animation-delay: 260ms; }
+.sudoku-board.is-solved .sudoku-box:nth-child(6) .sudoku-cell, .sudoku-board.is-solved .sudoku-box:nth-child(8) .sudoku-cell { animation-delay: 390ms; }
+.sudoku-board.is-solved .sudoku-box:nth-child(9) .sudoku-cell { animation-delay: 520ms; }
+@keyframes sudoku-wave { 45% { background: var(--gold); } }

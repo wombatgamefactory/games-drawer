@@ -1,0 +1,21 @@
+/* "Something went wrong?" */
+.report { display: flex; flex-direction: column; gap: 12px; }
+.report > .dialog-message + * { margin-top: 4px; }
+.report label { font-weight: 600; }
+.report-words {
+  width: 100%;
+  min-height: 108px;
+  flex: none;
+  padding: 10px 14px;
+  border: 2px solid var(--green-2);
+  border-radius: var(--radius-m);
+  background: var(--cream-0);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.report > .btn { flex: none; min-height: 56px; }
+.report-or { margin-top: 4px; color: var(--ink-soft); font-size: var(--text-s); }
+.report-others { display: flex; flex-wrap: wrap; gap: 10px; }
+.report-others .btn { flex: 1 1 170px; }
+.report-warning { padding: 10px 14px; border-left: 5px solid var(--clay); border-radius: var(--radius-s); background: var(--cream-0); font-weight: 600; }

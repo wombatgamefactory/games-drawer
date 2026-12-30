@@ -1,0 +1,56 @@
+/* Covered cards are shaded: plainly not to be had yet, but still readable for planning. */
+.pyramid-table .card.pyramid-covered .card-in::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgb(22 52 38 / 0.46); }
+.pyramid-table .card .card-in::after { transition: background 200ms ease; }
+
+/* Words and buttons placed on the table. */
+.pyramid-table .slot[data-pile^='caption'],
+.pyramid-table .slot[data-pile^='left'],
+.pyramid-table .slot[data-pile='prompt'],
+.pyramid-table .slot[data-pile='turn'],
+.pyramid-table .slot[data-pile='redeal'],
+.pyramid-table .slot[data-pile='spent'] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 0;
+  background: none;
+  color: var(--on-green);
+}
+.pyramid-table .slot[data-pile^='caption'],
+.pyramid-table .slot[data-pile^='left'],
+.pyramid-table .slot[data-pile='prompt'] { pointer-events: none; }
+.pyramid-table .slot[data-pile^='caption'] { height: calc(var(--card-h) * 0.18); align-items: flex-start; }
+.pyramid-table .slot[data-pile^='caption'] span { font-size: var(--text-s); white-space: nowrap; }
+
+/* The turn button and its note are as wide as both spare piles. */
+.pyramid-table .slot[data-pile='turn'],
+.pyramid-table .slot[data-pile='redeal'],
+.pyramid-table .slot[data-pile='spent'] {
+  width: calc(var(--card-w) * 2.27);
+  height: max(var(--touch), calc(var(--card-h) * 0.36));
+  border-radius: 999px;
+  background: var(--cream-0);
+  color: var(--green-8);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+}
+.pyramid-table .slot[data-pile='spent'] { background: rgb(253 248 236 / 0.18); color: var(--on-green-soft); box-shadow: none; }
+.pyramid-table .slot[data-pile='turn'] span,
+.pyramid-table .slot[data-pile='redeal'] span,
+.pyramid-table .slot[data-pile='spent'] span { font-size: var(--text-m); font-weight: 700; white-space: nowrap; }
+.pyramid-table .slot[data-pile^='left'] { width: calc(var(--card-w) * 2.27); height: 1.6em; }
+.pyramid-table .slot[data-pile^='left'] span { font-size: var(--text-s); white-space: nowrap; color: var(--on-green-soft); }
+
+/* What to do, or what is wanted: "9 chosen. Find a 4." */
+.pyramid-table .slot[data-pile='prompt'] { height: auto; overflow: visible; }
+.pyramid-table .slot[data-pile='prompt'] span {
+  flex: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--cream-0);
+  color: var(--green-8);
+  font-size: var(--text-m);
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+}
