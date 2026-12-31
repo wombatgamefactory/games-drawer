@@ -76,5 +76,135 @@
       "h": 0.5
     },
     "caption": "Pelicans at the jetty"
+  },
+  {
+    "id": "starter-07",
+    "file": "cape-byron.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.1,
+      "y": 0.06,
+      "w": 0.18,
+      "h": 0.4
+    },
+    "caption": "Whales off Cape Byron"
+  },
+  {
+    "id": "starter-08",
+    "file": "las-balsas-arrival.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.29,
+      "y": 0.12,
+      "w": 0.44,
+      "h": 0.59
+    },
+    "caption": "Las Balsas arrive at Ballina, 1973"
+  },
+  {
+    "id": "starter-09",
+    "file": "killen-falls.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.21,
+      "y": 0.32,
+      "w": 0.24,
+      "h": 0.4
+    },
+    "caption": "A swim at Killen Falls"
+  },
+  {
+    "id": "starter-10",
+    "file": "kiosk-beach.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.55,
+      "y": 0.35,
+      "w": 0.4,
+      "h": 0.36
+    },
+    "caption": "The Kiosk beach, about 1960"
+  },
+  {
+    "id": "starter-11",
+    "file": "ballina-bar-from-the-air.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.22,
+      "y": 0.57,
+      "w": 0.38,
+      "h": 0.38
+    },
+    "caption": "The Ballina bar from the air"
+  },
+  {
+    "id": "starter-12",
+    "file": "lake-ainsworth.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.35,
+      "y": 0.36,
+      "w": 0.42,
+      "h": 0.32
+    },
+    "caption": "The dark waters of Lake Ainsworth"
+  },
+  {
+    "id": "starter-13",
+    "file": "big-fig-tree.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.2,
+      "y": 0.38,
+      "w": 0.55,
+      "h": 0.5
+    },
+    "caption": "A picnic at the Big Fig Tree"
+  },
+  {
+    "id": "starter-14",
+    "file": "flat-rock.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.39,
+      "y": 0.52,
+      "w": 0.55,
+      "h": 0.24
+    },
+    "caption": "Flat Rock from Angels Beach"
+  },
+  {
+    "id": "starter-15",
+    "file": "norton-street.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.05,
+      "y": 0.34,
+      "w": 0.45,
+      "h": 0.42
+    },
+    "caption": "The old houses of Norton Street"
+  },
+  {
+    "id": "starter-16",
+    "file": "minyon-falls.webp",
+    "width": 1600,
+    "height": 1200,
+    "subject": {
+      "x": 0.4,
+      "y": 0.25,
+      "w": 0.2,
+      "h": 0.62
+    },
+    "caption": "Minyon Falls"
   }
 ]
