@@ -91,7 +91,7 @@ export function openReportDialog(parts: DialogParts, ready: Promise<Prepared>, o
       action({ label: 'Write the email', icon: 'report', look: 'primary', id: 'report-email', onPress: write }),
       el('p', { class: 'report-or', text: 'No email on this device?' }),
       others(),
-      el('p', { class: 'fine-print', text: 'It includes this game and a few facts about the device. No photos, and never your family code.' }),
+      el('p', { class: 'fine-print', text: 'It includes this game and a few facts about the device. It never includes photos.' }),
     );
   }
 

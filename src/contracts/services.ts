@@ -89,10 +89,8 @@ export interface PhotosService {
   load(id: string): Promise<LoadedPhoto | null>;
   /** The list has changed: a code was entered or new pictures arrived. */
   onChange(listener: () => void): Disposer;
-  /** The "Family photos" section of Settings. */
+  /** The "Family photos" section of Settings. Empty until there are family photos to open. */
   mountSettings(element: HTMLElement): Disposer;
-  /** A panel for the first-run welcome, or null when there is nothing to ask. */
-  mountWelcome(element: HTMLElement): Disposer | null;
 }
 
 export interface PhotoEntry {

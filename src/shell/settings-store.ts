@@ -9,12 +9,12 @@ export interface ShellStore extends SettingsStore {
   /** The options last used for a game, or none. */
   optionsFor(gameId: GameId): GameOptions;
   setOptionsFor(gameId: GameId, options: GameOptions): void;
-  /** One-off facts, such as whether the welcome has been seen. */
+  /** One-off facts, such as whether the Home Screen guide has been seen. */
   flag(name: Flag): boolean;
   setFlag(name: Flag): void;
 }
 
-export type Flag = 'welcome-seen' | 'home-screen-guide-seen';
+export type Flag = 'home-screen-guide-seen';
 
 export async function createShellStore(storage: AppStorage, onProblem: (error: unknown) => void): Promise<ShellStore> {
   const read = async <T extends object>(key: string): Promise<Partial<T>> => {

@@ -1,5 +1,5 @@
-// Family photos on screen, in WebKit: typing the code, getting it wrong, the address, the welcome and
-// turning them off. The round trip on the built site is in offline.built.spec.ts.
+// Family photos on screen, in WebKit: typing the code, getting it wrong, the address, turning them
+// off, and no word of a code before there are photos. The round trip on the built site is in offline.built.spec.ts.
 import { randomInt } from 'node:crypto';
 import { readFileSync, rmSync } from 'node:fs';
 import path from 'node:path';
@@ -42,7 +42,8 @@ test('the code typed in Settings turns the photos on, and is kept nowhere', asyn
   expect(crashes).toEqual([]);
 });
 
-test('the field tidies what is typed', async ({ page }) => {
+test('the field tidies what is typed', async ({ page, context }) => {
+  await servePack(context, work);
   await openSettings(page);
   await field(page).tap();
   await field(page).pressSequentially('abcd efgh-j0');
@@ -171,50 +172,40 @@ test('turning them off removes them from this device', async ({ page, context })
   await expect(field(page)).toBeVisible();
 });
 
-test.describe('in the Home Screen app', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true }));
-  });
-
-  test('the first run offers to take the code', async ({ page, context }) => {
+for (const [where, installed] of [['the Home Screen app', true], ['a browser tab', false]] as const) {
+  test(`in ${where} nobody is asked for a code, even once there are photos`, async ({ page, context }) => {
+    await page.addInitScript((value) => Object.defineProperty(Navigator.prototype, 'standalone', { get: () => value }), installed);
     await servePack(context, work);
-    await page.goto('./');
-    const welcome = page.getByRole('dialog', { name: 'Welcome to The Games Drawer' });
-    await expect(welcome).toContainText('family code');
-    await enterCode(page, sloppy(work.code));
-    await expect(welcome.locator('.photos-on')).toContainText('Family photos are on');
-    await welcome.locator('[data-id="start-playing"]').tap();
-    await expect(welcome).toBeHidden();
-    await openSettings(page);
-    await expect(page.locator('.photos-on')).toBeVisible();
-  });
-
-  test('a whole code typed and then Start playing is still taken', async ({ page, context }) => {
-    await servePack(context, work);
-    await page.goto('./');
-    await field(page).tap();
-    await field(page).pressSequentially(sloppy(work.code));
-    await page.locator('[data-id="start-playing"]').tap();
-    await expect(page.locator('.toast.is-shown')).toContainText('Family photos are on');
-    await openSettings(page);
-    await expect(page.locator('.photos-on')).toBeVisible();
-  });
-
-  test('and can be passed by', async ({ page }) => {
-    await page.goto('./');
-    await page.locator('[data-id="start-playing"]').tap();
+    await openHome(page);
+    // Time for anything that might still open.
+    await page.waitForTimeout(500);
     await expect(page.getByRole('dialog')).toHaveCount(0);
-    await page.reload();
-    await expect(page.locator('.tile').first()).toBeVisible();
-    await openSettings(page);
-    await expect(field(page)).toBeVisible();
+    await expect(page.getByText(/family/i)).toHaveCount(0);
+    await page.locator('[data-game="klondike"]').tap();
+    await expect(page.locator('.start-panel')).toBeVisible();
   });
+}
+
+test('until family photos are published, Settings says nothing of them or of a code', async ({ page }) => {
+  const asked = page.waitForResponse((response) => response.url().endsWith('/games-drawer/photos/index.json'));
+  await page.goto('./#/settings');
+  await expect(page.getByRole('heading', { name: 'Keep a copy' })).toBeVisible();
+  expect(await (await asked).json()).toEqual({ format: 'games-drawer-photos', version: 1 });
+  await page.waitForTimeout(300);
+  await expect(page.locator('.photos-section')).toHaveCount(0);
+  await expect(page.getByText(/family/i)).toHaveCount(0);
 });
 
-test('in a browser tab there is no welcome to get in the way', async ({ page }) => {
-  await openHome(page);
-  await page.locator('[data-game="klondike"]').tap();
-  await expect(page.locator('.start-panel')).toBeVisible();
+test('with no connection Settings leaves the code out, and offers it when the connection returns', async ({ page, context }) => {
+  let cut = true;
+  await servePack(context, work, (_name, body) => (cut ? null : body));
+  await page.goto('./#/settings');
+  await expect(page.getByRole('heading', { name: 'Keep a copy' })).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(field(page)).toHaveCount(0);
+  cut = false;
+  await page.evaluate(() => window.dispatchEvent(new Event('online')));
+  await expect(field(page)).toBeVisible();
 });
 
 test('with no code the starter pictures are used and nothing is asked of the family pack', async ({ page }) => {

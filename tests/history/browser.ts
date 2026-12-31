@@ -27,7 +27,7 @@ export async function fill(page: Page, store: string, entries: [string, unknown]
 export async function ready(page: Page): Promise<void> {
   await openHome(page);
   await expect(page.locator('html.is-ready')).toBeAttached();
-  await fill(page, 'settings', [['flags', { 'welcome-seen': true, 'home-screen-guide-seen': true }]]);
+  await fill(page, 'settings', [['flags', { 'home-screen-guide-seen': true }]]);
   await page.reload();
   await expect(page.locator('html.is-ready')).toBeAttached();
   await putGuideAway(page);

@@ -9,6 +9,9 @@ import { dateText } from './screen';
 
 export const FAMILY_NOTE = 'The copy never holds your family photos or family code. On a new iPad you’ll need to enter the family code again.';
 
+/** Family pictures in a copy, by the form of their ids: only then is there anything to say about a code. */
+const hasFamily = (text: string): boolean => /"f-[0-9a-f]{16}"/.test(text);
+
 const many = (count: number, one: string, more = `${one}s`): string => `${count} ${count === 1 ? one : more}`;
 
 export function madeText(backup: Backup): string {
@@ -85,6 +88,7 @@ export function mountBackup(app: AppServices, element: HTMLElement): Disposer {
       el('p', { class: 'dialog-message', text: 'It holds:' }),
       el('ul', {}, ...holds(app, backup).map((text) => el('li', { text }))),
       el('p', { text: 'Next, choose somewhere safe for it, such as “Save to Files” or an email to yourself.' }),
+      hasFamily(JSON.stringify(backup)) ? el('p', { class: 'fine-print', text: FAMILY_NOTE }) : null,
     );
     void tell(
       'Your copy is ready',
@@ -140,7 +144,7 @@ export function mountBackup(app: AppServices, element: HTMLElement): Disposer {
       el('p', { class: 'dialog-message', text: `This copy was made on ${madeText(backup)}. It holds:` }),
       el('ul', {}, ...holds(app, backup).map((line) => el('li', { text: line }))),
       el('p', { class: 'history-warning', text: 'It will replace everything that is on this device now: games, results, settings and picture progress.' }),
-      el('p', { class: 'fine-print', text: FAMILY_NOTE }),
+      hasFamily(text) ? el('p', { class: 'fine-print', text: FAMILY_NOTE }) : null,
     );
     const yes = await tell('Bring back this copy?', body, { label: 'Replace with this copy', id: 'replace', primary: false }, 'Keep what’s here');
     if (!yes) return;
@@ -165,7 +169,6 @@ export function mountBackup(app: AppServices, element: HTMLElement): Disposer {
         button({ label: 'Save a copy of everything', icon: 'save', id: 'save-copy', onPress: () => void save() }),
         button({ label: 'Bring back a copy', icon: 'restart', id: 'restore-copy', onPress: () => void restore() }),
       ),
-      el('p', { class: 'fine-print', text: FAMILY_NOTE }),
     ),
   );
   return () => {

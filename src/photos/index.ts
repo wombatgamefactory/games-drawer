@@ -4,7 +4,7 @@
 import type { CreatePhotos } from '../contracts/services';
 import { checkCode, codeInAddress } from './code';
 import type { CodeCheck } from './code';
-import { mountPanel, mountWelcomePanel, TURNED_ON } from './panels';
+import { mountPanel, TURNED_ON } from './panels';
 import type { Entered } from './panels';
 import { createStarters } from './starter';
 import { createVault } from './vault';
@@ -147,11 +147,5 @@ export const createPhotos: CreatePhotos = (app) => {
     },
     onChange: (listener) => vault.onList(listener),
     mountSettings: (element) => mountPanel(app, vault, enter, element),
-    // Asked only in the Home Screen app, where the code is worth typing: what is typed in a Safari tab
-    // doesn't carry over to it.
-    mountWelcome(element) {
-      if (platform.install.state !== 'installed' || vault.list() || waiting !== null) return null;
-      return mountWelcomePanel(enter, element, (message, good) => ui.toast(message, { tone: good ? 'good' : 'refuse' }));
-    },
   };
 };

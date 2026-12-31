@@ -118,7 +118,7 @@ test('the home screen and the screens round it', async ({ page }, info) => {
   await home(page);
   await shot(page, '01-home-first', size, true);
   await keep(page, 'rewards', 'state', stateWith(11, 3));
-  await keep(page, 'settings', 'flags', { 'welcome-seen': true, 'home-screen-guide-seen': true });
+  await keep(page, 'settings', 'flags', { 'home-screen-guide-seen': true });
   await put(page, 'klondike', JOURNEYS[0]!.win());
   await page.reload();
   await home(page);
@@ -204,7 +204,7 @@ test('a finished picture and the next one', async ({ page }, info) => {
   const size = info.project.name;
   await home(page);
   await keep(page, 'rewards', 'state', stateWith(23, 1));
-  await keep(page, 'settings', 'flags', { 'welcome-seen': true, 'home-screen-guide-seen': true });
+  await keep(page, 'settings', 'flags', { 'home-screen-guide-seen': true });
   const win = JOURNEYS[0]!.win();
   await openAt(page, 'klondike', win);
   await win.finish(page);
@@ -228,11 +228,11 @@ test.describe('in a Safari tab on an iPad', () => {
 
 test.describe('from the Home Screen', () => {
   test.use({ userAgent: IPAD });
-  test('the welcome', async ({ page }, info) => {
+  test('the first visit', async ({ page }, info) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'standalone', { get: () => true }));
     await page.goto('./');
-    await page.locator('[data-id="start-playing"]').waitFor();
-    await shot(page, '00-home-screen-welcome', info.project.name);
+    await page.locator('.tile').first().waitFor();
+    await shot(page, '00-home-screen-first-visit', info.project.name);
   });
 });
 
@@ -245,7 +245,7 @@ for (const [size, width, height] of [['phone', 390, 844], ['desktop', 1440, 900]
       test.setTimeout(600_000);
       await home(page);
       await keep(page, 'rewards', 'state', stateWith(11, 3));
-      await keep(page, 'settings', 'flags', { 'welcome-seen': true, 'home-screen-guide-seen': true });
+      await keep(page, 'settings', 'flags', { 'home-screen-guide-seen': true });
       await results(page);
       await put(page, 'cribbage', JOURNEYS[4]!.win());
       await page.reload();

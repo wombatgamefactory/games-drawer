@@ -253,6 +253,17 @@ export function createVault(platform: Platform, base: string) {
     }
   }
 
+  /** Whether there are family photos for a code to open. Those seen here before count, connection or not. */
+  async function published(): Promise<boolean> {
+    if (known.size > 0) return true;
+    try {
+      const response = await request(INDEX_FILE, 'no-cache');
+      return response.ok && readIndex(await response.text())?.kind === 'pack';
+    } catch {
+      return false;
+    }
+  }
+
   async function unlock(code: string): Promise<UnlockResult> {
     if (!globalThis.crypto?.subtle) return { ok: false, reason: 'unsupported' };
     let next: IndexFile;
@@ -339,6 +350,7 @@ export function createVault(platform: Platform, base: string) {
   return {
     restore,
     sync,
+    published,
     unlock,
     turnOff,
     status(): VaultStatus {

@@ -1,7 +1,7 @@
 import type { GameManifest } from '../contracts/game';
 import type { SavedGame } from '../contracts/result';
 import { manifestOf } from '../games/registry';
-import { button, openDialog } from '../ui/components';
+import { button } from '../ui/components';
 import { el } from '../ui/dom';
 import { icon } from '../ui/icons';
 import type { Screen, Shell } from './app';
@@ -95,8 +95,6 @@ export async function mountHome(shell: Shell, element: HTMLElement): Promise<Scr
       await showHomeScreenGuide(platform.install.device);
       settings.setFlag('home-screen-guide-seen');
     }
-    if (gone) return;
-    if (!settings.flag('welcome-seen')) await showWelcome(shell);
     if (!gone) await rewards.showWaiting();
   })().catch((error: unknown) => shell.report.captureError(error, 'home screen'));
 
@@ -136,26 +134,4 @@ function continueCard(shell: Shell, save: SavedGame): HTMLElement {
       el('span', { text: soFarWords(game, save) }),
     ),
   );
-}
-
-/** Only shown if the photos part has something to ask. A first visit otherwise goes straight to the games. */
-async function showWelcome(shell: Shell): Promise<void> {
-  const panel = el('div');
-  const stop = shell.photos.mountWelcome(panel);
-  shell.settings.setFlag('welcome-seen');
-  if (!stop) return;
-  await new Promise<void>((resolve) => {
-    const done = () => {
-      stop();
-      dialog.close();
-      resolve();
-    };
-    const dialog = openDialog({
-      title: 'Welcome to The Games Drawer',
-      className: 'dialog-welcome',
-      body: panel,
-      onDismiss: done,
-      footer: el('div', { class: 'dialog-buttons' }, button({ label: 'Start playing', look: 'primary', id: 'start-playing', onPress: done })),
-    });
-  });
 }

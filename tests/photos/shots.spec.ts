@@ -20,12 +20,6 @@ test('the photo screens', async ({ page, context }, info) => {
   await page.addInitScript(() => Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true }));
   await servePack(context, work);
 
-  await page.goto('./');
-  const welcome = page.getByRole('dialog', { name: 'Welcome to The Games Drawer' });
-  await expect(welcome).toBeVisible();
-  await shot(page, 'welcome');
-  await welcome.locator('[data-id="start-playing"]').tap();
-
   await openSettings(page);
   await field(page).tap();
   // A made-up code, part typed.

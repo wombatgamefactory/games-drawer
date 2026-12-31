@@ -27,12 +27,13 @@ async function endPanel(page: Page, heading: string): Promise<void> {
   await expect(panel.locator('[data-id="report"]')).toHaveText('Something went wrong?');
 }
 
-/** A picture finished along the way has a screen of its own to close first. */
+/** A picture finished along the way has a screen of its own to close, which may open before or after the tap. */
 async function chooseGame(page: Page): Promise<void> {
-  await page.locator('[data-id="choose-game"]').tap();
   await expect(async () => {
     const carryOn = page.locator('[data-id="carry-on"]:visible');
-    if (await carryOn.count()) await carryOn.first().tap();
+    const choose = page.locator('[data-id="choose-game"]:visible');
+    if (await carryOn.count()) await carryOn.first().tap({ timeout: 2000 });
+    else if (await choose.count()) await choose.tap({ timeout: 2000 });
     await expect(page.getByRole('heading', { name: 'The Games Drawer' })).toBeVisible({ timeout: 1000 });
     await expect(page.locator('.shade')).toHaveCount(0, { timeout: 1000 });
   }).toPass();
