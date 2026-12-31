@@ -8,6 +8,9 @@
 /* ---------- home ---------- */
 .screen-home { display: flex; flex-direction: column; gap: 14px; max-width: 1320px; margin: 0 auto; }
 .home-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.home-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+/* A little taller than the buttons beside it, without making the row any taller. */
+.home-logo { flex: none; width: 56px; height: 56px; margin: -4px 0; border-radius: 22.5%; }
 .home-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; min-width: 0; }
 .home-status { font-size: 1.1875rem; color: var(--ink-soft); }
 .home-head-buttons { display: flex; flex: none; align-items: center; gap: 4px; }
@@ -120,6 +123,21 @@
 /* Upright, the picture gives up a little so that three rows of tiles are on the screen with it. */
 @media (max-aspect-ratio: 1/1) and (min-width: 701px) {
   .home-picture .rewards-card { grid-template-columns: minmax(0, 50%) minmax(0, 1fr); }
+}
+/* Smaller words on smaller iPads, so that neither the name nor the line with it breaks in two. */
+@media (max-width: 1170px) {
+  .screen-home h1 { font-size: 2rem; }
+}
+@media (max-width: 1100px) {
+  .home-head { gap: 10px; }
+  .home-brand { gap: 10px; }
+  .home-title { column-gap: 12px; }
+  .screen-home h1 { font-size: 1.75rem; }
+  .home-status { font-size: 1.0625rem; }
+}
+@media (max-width: 800px) {
+  .home-brand { gap: 8px; }
+  .home-logo { width: 48px; height: 48px; margin: 0; }
 }
 @media (max-width: 700px) {
   .screen { padding-left: calc(var(--safe-left) + 14px); padding-right: calc(var(--safe-right) + 14px); }

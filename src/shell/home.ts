@@ -46,7 +46,13 @@ export async function mountHome(shell: Shell, element: HTMLElement): Promise<Scr
     el(
       'header',
       { class: 'home-head' },
-      el('div', { class: 'home-title' }, el('h1', { text: 'The Games Drawer' }), status ? el('p', { class: 'home-status', text: status }) : null),
+      el(
+        'div',
+        { class: 'home-brand' },
+        // The same picture as the app's button on the Home Screen. The name beside it says what it is.
+        el('img', { class: 'home-logo', src: `${import.meta.env.BASE_URL}icons/icon-192.png`, alt: '', width: '192', height: '192', draggable: 'false' }),
+        el('div', { class: 'home-title' }, el('h1', { text: 'The Games Drawer' }), status ? el('p', { class: 'home-status', text: status }) : null),
+      ),
       el('div', { class: 'home-head-buttons' }, reportLink(shell), button({ label: 'Settings', icon: 'settings', id: 'settings', onPress: () => shell.go('settings') })),
     ),
     platform.storage.mode === 'memory'
