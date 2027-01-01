@@ -213,3 +213,14 @@ test('restart puts the deal back', async ({ page }) => {
   await settled(page);
   expect(await page.locator('.card[data-top]').evaluateAll((cards) => cards.map((c) => c.getAttribute('data-card')).sort())).toEqual(first);
 });
+
+for (const game of ['klondike', 'freecell']) {
+  test(`${game}: the suit piles run hearts, diamonds, clubs, spades`, async ({ page }) => {
+    await openDeal(page, game, 1);
+    await settled(page);
+    const places = await page.locator('.slot[data-pile^="f"]').evaluateAll((slots) =>
+      slots.map((slot) => ({ id: (slot as HTMLElement).dataset.pile!, box: slot.getBoundingClientRect() })).map(({ id, box }) => ({ id, along: box.left + box.top })),
+    );
+    expect(places.sort((a, b) => a.along - b.along).map((p) => p.id)).toEqual(['fH', 'fD', 'fC', 'fS']);
+  });
+}

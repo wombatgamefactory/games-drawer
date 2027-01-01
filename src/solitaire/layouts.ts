@@ -1,6 +1,13 @@
 // Building blocks for solitaire layouts. Combine them in a game's `layout` function; everything is in
 // card units (see src/table/layout.ts). dev/table.html#spider, #freecell and #pyramid show each in use.
+import type { Suit } from '../engine/cards';
 import type { Fan, PilePlace } from '../table/layout';
+
+/**
+ * The order the four suit piles are shown in. Not SUITS: that is the order of the pack before it is
+ * shuffled, so changing it would change every deal.
+ */
+export const SUIT_PILES: readonly Suit[] = ['H', 'D', 'C', 'S'];
 
 /** The usual downward fan: enough of each face-up card shows to read its rank and suit. */
 export const COLUMN_FAN: Fan = { direction: 'down', up: 0.28, down: 0.13 };

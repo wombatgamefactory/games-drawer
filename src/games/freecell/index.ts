@@ -1,7 +1,7 @@
-import { SUITS, suitWord } from '../../engine/cards';
+import { suitWord } from '../../engine/cards';
 import type { GameModule } from '../../contracts/game';
 import { defineSolitaire } from '../../solitaire/define-solitaire';
-import { row, tableau } from '../../solitaire/layouts';
+import { SUIT_PILES, row, tableau } from '../../solitaire/layouts';
 import type { TableLabel, TableLayout, TableSpace } from '../../table/layout';
 import { CELLS, COLUMNS, freecellEngine } from './engine/freecell';
 import type { FreeCellState } from './engine/freecell';
@@ -9,7 +9,7 @@ import { manifest } from './manifest';
 import './freecell.css';
 
 const CELL_PLACES = CELLS.map((id) => ({ id, label: 'Free cell', slot: { text: 'Free' } }));
-const HOME_PLACES = SUITS.map((suit) => ({ id: `f${suit}`, label: `${suitWord(suit)} home pile`, slot: { suit } }));
+const HOME_PLACES = SUIT_PILES.map((suit) => ({ id: `f${suit}`, label: `${suitWord(suit)} home pile`, slot: { suit } }));
 
 /** A name over a group of places, which the stylesheet makes just words. */
 const caption = (id: string, text: string, x: number): TableLabel => ({ id, text, x, y: 0 });
@@ -55,7 +55,7 @@ const solitaire = defineSolitaire<FreeCellState>({
   manifest,
   engine: freecellEngine,
   layout: freecellLayout,
-  dealFrom: 'fS',
+  dealFrom: `f${SUIT_PILES[0]}`,
 });
 
 export const game: GameModule<FreeCellState> = {

@@ -10,7 +10,7 @@ const mark = (suit: string): string => `<text y="9" text-anchor="middle" font-si
 
 const tableFigure = `<svg viewBox="0 0 460 100" aria-hidden="true">${word(100, 17, 'Free cells')}${word(358, 17, 'Home piles')}${[28, 76, 124, 172]
   .map((x, i) => (i === 0 ? miniCard('9C', x, 58) : place(x, true)))
-  .join('')}${miniCard('AS', 286, 58)}${['♥', '♦', '♣'].map((s, i) => place(334 + i * 48, false, mark(s))).join('')}</svg>`;
+  .join('')}${miniCard('AH', 286, 58)}${['♦', '♣', '♠'].map((s, i) => place(334 + i * 48, false, mark(s))).join('')}</svg>`;
 
 export const manifest: GameManifest = {
   id: 'freecell',
@@ -38,7 +38,7 @@ export const manifest: GameManifest = {
         heading: 'The table',
         body: [
           'Every card starts face up in eight columns, so nothing is hidden. There are also four empty spaces called free cells, and the four home piles.',
-          { figure: tableFigure, alt: 'Four free cells, one holding a card, and four home piles, one holding the Ace of Spades.' },
+          { figure: tableFigure, alt: 'Four free cells, one holding a card, and four home piles, one holding the Ace of Hearts.' },
           'With the iPad on its side, the free cells are down the left and the home piles down the right. Held upright, both are across the top.',
         ],
       },

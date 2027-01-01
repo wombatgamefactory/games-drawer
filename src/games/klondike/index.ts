@@ -1,12 +1,12 @@
-import { SUITS, suitWord } from '../../engine/cards';
+import { suitWord } from '../../engine/cards';
 import { defineSolitaire } from '../../solitaire/define-solitaire';
-import { row, tableau } from '../../solitaire/layouts';
+import { SUIT_PILES, row, tableau } from '../../solitaire/layouts';
 import type { TableLayout, TableSpace } from '../../table/layout';
 import { klondikeEngine } from './engine/klondike';
 import type { KlondikeState } from './engine/klondike';
 import { manifest } from './manifest';
 
-const FOUNDATIONS = SUITS.map((suit) => ({ id: `f${suit}`, label: `${suitWord(suit)} pile`, slot: { suit } }));
+const FOUNDATIONS = SUIT_PILES.map((suit) => ({ id: `f${suit}`, label: `${suitWord(suit)} pile`, slot: { suit } }));
 const COLUMNS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7'];
 const TURN = 'Stock: turn over cards';
 
